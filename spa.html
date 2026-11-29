@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spa Lumière | Maison Éclat</title>
+  <link rel="stylesheet" href="/src/css/typography.css">
+  <link rel="stylesheet" href="/src/css/animations.css">
+  <link rel="stylesheet" href="/src/css/main.css">
+  <link rel="stylesheet" href="/src/index.css">
+</head>
+<body>
+  <div class="loader"><div class="loader-logo">Maison Éclat</div></div>
+  <nav>
+    <div class="nav-logo logo">Maison Éclat</div>
+    <div class="nav-links">
+      <a href="/">Accueil</a>
+      <a href="/chambres.html">Chambres</a>
+      <a href="/experiences.html">Expériences</a>
+      <a href="/restaurant.html">Restaurant</a>
+      <a href="/spa.html" class="active">Spa</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <section class="hero" style="background-image: url('/images/hero-spa.webp'); height: 70vh;">
+    <div class="hero-content fade-in">
+      <p class="hero-subtitle label">Bien-être</p>
+      <h1 class="hero-title" style="font-size: clamp(3rem, 8vw, 8rem);">Spa<br>Lumière</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label" style="color: var(--gold);">Sanctuaire de sérénité</p>
+        <h2 class="section-title">Spa Lumière</h2>
+        <div class="section-divider"></div>
+        <p style="max-width: 700px; margin: 2rem auto 0; color: var(--stone);">
+          Au cœur de la Côte d'Azur, le Spa Lumière révèle la lumière pure de la Méditerranée : un sanctuaire où sel marin,
+          fleur d'oranger et olivier se rencontrent pour éveiller les sens. 8 cabines de soins, bain de vapeur au sel de
+          la Mer Morte et massages signatures vous transportent dans un univers de détente absolue.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--ivory-warm);" id="espaces">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label" style="color: var(--gold);">Les lieux</p>
+        <h2 class="section-title">Nos espaces</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal"><div class="frame"><img src="/images/hero-spa.webp" alt="Piscine intérieure" loading="lazy"></div><h4>Piscine intérieure</h4><p>Un bassin d'eau chauffée à 30 °C, baigné de lumière naturelle, face à la mer.</p></article>
+        <article class="feature-card reveal"><div class="frame"><img src="/images/spa-hammam.webp" alt="Hammam au sel" loading="lazy"></div><h4>Hammam au sel de la Mer Morte</h4><p>Une vapeur saturée de minéraux pour purifier la peau et apaiser les voies respiratoires.</p></article>
+        <article class="feature-card reveal"><div class="frame"><img src="/images/spa-cabine.webp" alt="Cabine de soins" loading="lazy"></div><h4>8 cabines de soins</h4><p>Des espaces privatifs en pierre claire, ouverts sur la lumière et la mer.</p></article>
+        <article class="feature-card reveal"><div class="frame"><img src="/images/spa-repos.webp" alt="Terrasse de repos" loading="lazy"></div><h4>Jardin de repos</h4><p>Lits de repos sous voiles de lin, entre lavandes et Méditerranée.</p></article>
+      </div>
+      <div class="info-grid">
+        <div class="info-card reveal"><span class="label">Sauna panoramique</span><p>Chaleur sèche en bois de cèdre, face aux jardins du palace.</p></div>
+        <div class="info-card reveal"><span class="label">Salle de repos &amp; tisanerie</span><p>Infusions artisanales aux plantes de Provence, dans le calme du marbre.</p></div>
+        <div class="info-card reveal"><span class="label">Cabines duo</span><p>Deux suites de soin privatives avec terrasse et baignoire d'hydrothérapie.</p></div>
+        <div class="info-card reveal"><span class="label">Fitness &amp; parcours sensoriel</span><p>Équipements de pointe avec vue mer, douches à expérience aux essences de menthe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="soins">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label" style="color: var(--gold);">Carte des soins</p>
+        <h2 class="section-title">Rituels signatures</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div id="treatments"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--ivory-warm);">
+    <div class="container">
+      <div class="editorial-block">
+        <div class="image-wrapper reveal">
+          <img src="/images/spa-produits.webp" alt="Produits naturels du spa" loading="lazy">
+        </div>
+        <div class="text-card reveal">
+          <p class="label" style="color: var(--gold); margin-bottom: 1.5rem;">Nos engagements</p>
+          <h3 class="subsection-title" style="margin-bottom: 1.5rem;">Naturel, méditerranéen, responsable</h3>
+          <ul style="list-style: none; color: var(--stone); line-height: 2;">
+            <li>→ Produits 100 % naturels : olive, fleur d'oranger, sel marin, lavande, mimosa</li>
+            <li>→ Formulations sans produits de synthèse ni parfums artificiels</li>
+            <li>→ Linge en coton biologique, eau filtrée et recyclée</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label" style="color: var(--gold);">Avant de venir</p>
+        <h2 class="section-title">Informations pratiques</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="info-grid">
+        <div class="info-card reveal"><span class="label">Horaires</span><p>Espaces bien-être et fitness : 7h – 21h<br>Soins et massages : 9h – 20h<br>Tous les jours</p></div>
+        <div class="info-card reveal"><span class="label">Accès</span><p>Libre pour les hôtes de Maison Éclat. Clients extérieurs : accès avec un soin d'au moins 60 min, ou Pass Journée à 150 €.</p></div>
+        <div class="info-card reveal"><span class="label">Avant votre soin</span><p>Arrivez 15 minutes avant. Peignoir, serviettes et chaussons fournis. Maillot de bain obligatoire dans les espaces communs.</p></div>
+        <div class="info-card reveal"><span class="label">Réservation &amp; âge</span><p>Réservation obligatoire, annulation gratuite jusqu'à 24 h avant. Spa réservé aux 16 ans et plus.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Offrez-vous une parenthèse</h2>
+    <p>Réservez un soin signature ou un rituel duo au Spa Lumière.</p>
+    <button type="button" class="btn-submit" data-book="spa:escale-fleur-oranger">Réserver un soin</button>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 class="logo">Maison Éclat</h3>
+          <p style="margin-top: 1.5rem; opacity: 0.8;">17 Avenue du Grand Hôtel<br>Saint-Jean-Cap-Ferrat</p>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="tel:+33493765000">+33 4 93 76 50 00</a></li>
+            <li><a href="mailto:reservations@maisoneclat.com">reservations@maisoneclat.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom"><p>&copy; 2024 Maison Éclat</p>
+          <p class="footer-credit">Site créé par <a href="https://neuraweb.fr" target="_blank" rel="noopener">neuraweb.fr</a></p>
+        </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module">
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    async function renderTreatments() {
+    try {
+      const { spa } = await (await fetch('/data.json')).json();
+      const groups = [...new Set(spa.treatments.map(t => t.category))];
+      document.getElementById('treatments').innerHTML = groups.map(cat => `
+        <div class="treatment-group reveal">
+          <h3>${esc(cat)}</h3>
+          ${spa.treatments.filter(t => t.category === cat).map(t => `
+            <div class="treatment">
+              <div><h4>${esc(t.name)}</h4><p>${esc(t.description)}</p></div>
+              <div class="meta"><strong>${t.price.toLocaleString('fr-FR')} €</strong><span>${t.duration} min${t.duo ? ' · duo' : ''}</span></div>
+              <button type="button" class="btn-explore" data-book="spa:${t.id}">Réserver</button>
+            </div>`).join('')}
+        </div>`).join('');
+      document.querySelectorAll('#treatments .reveal').forEach(el => {
+        new IntersectionObserver((entries, o) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); o.disconnect(); } }), { threshold: 0.1 }).observe(el);
+      });
+    } catch (error) {
+      console.error('Error loading treatments:', error);
+    }
+    }
+    renderTreatments();
+    setTimeout(() => document.querySelector('.loader').classList.add('hidden'), 1000);
+  </script>
+</body>
+</html>

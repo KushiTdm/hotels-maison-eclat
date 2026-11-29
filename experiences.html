@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expériences | Maison Éclat</title>
+    <link rel="stylesheet" href="/src/css/typography.css">
+    <link rel="stylesheet" href="/src/css/animations.css">
+    <link rel="stylesheet" href="/src/css/main.css">
+    <link rel="stylesheet" href="/src/index.css">
+  </head>
+  <body>
+    <div class="loader"><div class="loader-logo">Maison Éclat</div></div>
+    <div class="scroll-progress"></div>
+
+    <nav>
+      <div class="nav-logo logo">Maison Éclat</div>
+      <div class="nav-links">
+        <a href="/">Accueil</a>
+        <a href="/chambres.html">Chambres</a>
+        <a href="/experiences.html" class="active">Expériences</a>
+        <a href="/restaurant.html">Restaurant</a>
+        <a href="/spa.html">Spa</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+
+    <main>
+      <section class="hero" style="background-image: url('/images/hero-nautique.webp'); height: 70vh;">
+        <div class="hero-content fade-in">
+          <p class="hero-subtitle label">Art de vivre</p>
+          <h1 class="hero-title" style="font-size: clamp(3rem, 8vw, 8rem);">Expériences<br>uniques</h1>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2 class="section-title">Moments d'exception</h2>
+            <div class="section-divider"></div>
+          </div>
+          <div id="experiences-list" style="display: grid; gap: 4rem; margin-top: 4rem;"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3 class="logo">Maison Éclat</h3>
+            <p style="margin-top: 1.5rem; opacity: 0.8; line-height: 1.8;">
+              17 Avenue du Grand Hôtel<br>Saint-Jean-Cap-Ferrat, 06230<br>France
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Navigation</h3>
+            <ul>
+              <li><a href="/">Accueil</a></li>
+              <li><a href="/chambres.html">Chambres & Suites</a></li>
+              <li><a href="/experiences.html">Expériences</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <ul>
+              <li><a href="tel:+33493765000">+33 4 93 76 50 00</a></li>
+              <li><a href="mailto:reservations@maisoneclat.com">reservations@maisoneclat.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Maison Éclat. Tous droits réservés.</p>
+        
+          <p class="footer-credit">Site créé par <a href="https://neuraweb.fr" target="_blank" rel="noopener">neuraweb.fr</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module">
+      async function loadExperiences() {
+        const res = await fetch('/data.json');
+        const data = await res.json();
+        const container = document.getElementById('experiences-list');
+
+        container.innerHTML = data.experiences.map((exp, i) => `
+          <div class="editorial-block ${i % 2 === 1 ? 'reverse' : ''} reveal" id="${exp.id}">
+            <div class="image-wrapper">
+              <img src="${exp.image}" alt="${exp.title}">
+            </div>
+            <div class="text-card">
+              <div class="experience-icon">${exp.icon}</div>
+              <p class="label" style="color: var(--gold); margin-bottom: 1rem;">${exp.duration}</p>
+              <h3 class="subsection-title" style="margin-bottom: 1.5rem;">${exp.title}</h3>
+              <p style="color: var(--stone); margin-bottom: 2rem;">${exp.description}</p>
+              <button type="button" class="btn-explore" data-book="${{ spa: 'spa:escale-fleur-oranger', gastronomie: 'table' }[exp.id] || `exp:${exp.id}`}">Réserver</button>
+            </div>
+          </div>
+        `).join('');
+
+        if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+
+        setTimeout(() => {
+          document.querySelector('.loader').classList.add('hidden');
+          document.querySelectorAll('.reveal').forEach(el => {
+            new IntersectionObserver((entries) => {
+              entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+            }, {threshold: 0.1}).observe(el);
+          });
+        }, 1000);
+      }
+      loadExperiences();
+    </script>
+  </body>
+</html>

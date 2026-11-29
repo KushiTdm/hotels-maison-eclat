@@ -1,0 +1,279 @@
+{
+  "hotel": {
+    "name": "Maison Éclat",
+    "tagline": "L'art de l'extraordinaire",
+    "address": "17 Avenue du Grand Hôtel, Saint-Jean-Cap-Ferrat, 06230",
+    "phone": "+33 4 93 76 50 00",
+    "email": "reservations@maisoneclat.com",
+    "stars": 5,
+    "checkIn": "15:00",
+    "checkOut": "12:00"
+  },
+  "rooms": [
+    {
+      "id": "grand-chambre",
+      "image": "/images/room-grande-chambre.webp",
+      "name": "Grande Chambre Méditerranée",
+      "category": "Chambre",
+      "size": 52,
+      "maxGuests": 2,
+      "pricePerNight": 890,
+      "currency": "EUR",
+      "view": "Mer",
+      "floor": "2-4",
+      "bedType": "King Size",
+      "description": "Baignée de lumière naturelle, cette chambre sublime marie le marbre de Carrare et les soies brodées. Sa terrasse privée offre une vue imprenable sur la Méditerranée.",
+      "amenities": [
+        "Terrasse privée",
+        "Baignoire îlot",
+        "Butler 24h",
+        "Minibar premium",
+        "Climatisation silencieuse",
+        "Coffre biométrique"
+      ],
+      "images": [
+        "room-grand-1.jpg",
+        "room-grand-2.jpg"
+      ],
+      "available": true,
+      "featured": true
+    },
+    {
+      "id": "suite-azur",
+      "image": "/images/room-suite-azur.webp",
+      "name": "Suite Azur",
+      "category": "Suite",
+      "size": 110,
+      "maxGuests": 2,
+      "pricePerNight": 2400,
+      "currency": "EUR",
+      "view": "Mer panoramique",
+      "floor": "5",
+      "bedType": "King Size + Salon",
+      "description": "La Suite Azur est une ode à la Riviera. Deux pièces baignées de lumière dorée, un salon avec cheminée en marbre, et une terrasse plongeant directement sur la Méditerranée.",
+      "amenities": [
+        "Terrasse 40m²",
+        "Bain à remous privé",
+        "Butler dédié",
+        "Cave à vins personnalisée",
+        "Système home cinema",
+        "Transfert hélicoptère inclus"
+      ],
+      "images": [
+        "suite-azur-1.jpg",
+        "suite-azur-2.jpg"
+      ],
+      "available": true,
+      "featured": true
+    },
+    {
+      "id": "suite-prestige",
+      "image": "/images/room-suite-jardin.webp",
+      "name": "Suite Prestige Jardin",
+      "category": "Suite",
+      "size": 95,
+      "maxGuests": 3,
+      "pricePerNight": 1800,
+      "currency": "EUR",
+      "view": "Jardins et piscine",
+      "floor": "1",
+      "bedType": "King Size + Lit d'appoint",
+      "description": "Nichée dans les jardins centenaires de la propriété, cette suite respire la douceur méditerranéenne. Un havre de paix végétal à deux pas de la piscine privée.",
+      "amenities": [
+        "Accès jardin privé",
+        "Piscine à débordement partagée VIP",
+        "Aromathérapie personnalisée",
+        "Petit-déjeuner servi en suite"
+      ],
+      "images": [
+        "suite-jardin-1.jpg"
+      ],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "villa-eclat",
+      "image": "/images/room-villa.webp",
+      "name": "Villa Éclat",
+      "category": "Villa",
+      "size": 380,
+      "maxGuests": 8,
+      "pricePerNight": 12000,
+      "currency": "EUR",
+      "view": "Panorama 360°",
+      "floor": "Indépendante",
+      "bedType": "4 chambres King Size",
+      "description": "La pièce maîtresse de Maison Éclat. Cette villa indépendante de 380m², avec piscine chauffée, chef privé, et voiturier exclusif, redéfinit l'ultra-luxe en France.",
+      "amenities": [
+        "Piscine privée chauffée",
+        "Chef étoilé à domicile",
+        "Voiturier exclusif",
+        "Salle de cinéma",
+        "Salle de sport",
+        "Cave à vins 500 bouteilles",
+        "Sécurité discrète 24h"
+      ],
+      "images": [
+        "villa-1.jpg",
+        "villa-2.jpg",
+        "villa-3.jpg"
+      ],
+      "available": false,
+      "featured": true
+    }
+  ],
+  "experiences": [
+    {
+      "id": "spa",
+      "image": "/images/hero-spa.webp",
+      "title": "Spa Lumière",
+      "description": "8 cabines de soins, bain de vapeur au sel de la Mer Morte, massages signatures.",
+      "duration": "Sur réservation",
+      "icon": "◈"
+    },
+    {
+      "id": "gastronomie",
+      "image": "/images/hero-restaurant.webp",
+      "title": "Restaurant Le Cap",
+      "description": "Deux étoiles Michelin. La Méditerranée réinventée par notre chef Julien Archambaud.",
+      "duration": "Déj & Dîner",
+      "icon": "◆"
+    },
+    {
+      "id": "nautique",
+      "image": "/images/hero-nautique.webp",
+      "title": "Club Nautique",
+      "description": "Yacht privé, jet-ski, plongée, et croisières au coucher de soleil.",
+      "duration": "Saison estivale",
+      "icon": "◇"
+    },
+    {
+      "id": "art",
+      "image": "/images/exp-art.webp",
+      "title": "Collection d'Art",
+      "description": "Visites guidées de notre collection de 200 œuvres contemporaines. Ateliers avec artistes résidents.",
+      "duration": "Sur demande",
+      "icon": "◉"
+    }
+  ],
+  "testimonials": [
+    {
+      "author": "Isabelle M.",
+      "country": "France",
+      "rating": 5,
+      "text": "Une expérience hors du temps. Le service est d'une discrétion et d'une perfection absolues. Je reviendrai.",
+      "room": "Suite Azur"
+    },
+    {
+      "author": "James R.",
+      "country": "United Kingdom",
+      "rating": 5,
+      "text": "The Villa Éclat exceeded every expectation. The private chef prepared meals that rivaled any three-star restaurant.",
+      "room": "Villa Éclat"
+    },
+    {
+      "author": "Yukiko T.",
+      "country": "Japan",
+      "rating": 5,
+      "text": "細部まで完璧な配慮がされていました。まさに生涯で最高の滞在です。",
+      "room": "Suite Prestige Jardin"
+    },
+    {
+      "author": "Sophie L.",
+      "country": "Suisse",
+      "rating": 5,
+      "text": "Le Spa Lumière est un sanctuaire. Le rituel au néroli m'a fait redécouvrir ce que signifie vraiment se reposer.",
+      "room": "Grande Chambre Méditerranée"
+    },
+    {
+      "author": "Michael & Anna K.",
+      "country": "Germany",
+      "rating": 5,
+      "text": "Dinner at Le Cap was the highlight of our trip, and the terrace at sunset is simply unforgettable.",
+      "room": "Suite Azur"
+    },
+    {
+      "author": "Hélène D.",
+      "country": "France",
+      "rating": 5,
+      "text": "Une équipe aux petits soins, un petit-déjeuner dans le jardin à l'ombre des oliviers : la définition du luxe tranquille.",
+      "room": "Suite Prestige Jardin"
+    }
+  ],
+  "spa": {
+    "treatments": [
+      {
+        "id": "escale-fleur-oranger",
+        "category": "Massages",
+        "name": "Escale Fleur d'Oranger & Néroli",
+        "duration": 60,
+        "price": 280,
+        "description": "Un massage enveloppant aux huiles tièdes de fleur d'oranger pour dissoudre le stress et favoriser un sommeil profond.",
+        "duo": false
+      },
+      {
+        "id": "balade-mimosas",
+        "category": "Massages",
+        "name": "Balade sous les Mimosas",
+        "duration": 90,
+        "price": 390,
+        "description": "Une gestuelle fluide et profonde, à l'huile précieuse de mimosa, pour dénouer les tensions et réveiller l'énergie.",
+        "duo": false
+      },
+      {
+        "id": "eclat-lavande",
+        "category": "Soins du visage",
+        "name": "Éclat Méditerranéen à la Lavande",
+        "duration": 60,
+        "price": 290,
+        "description": "Un soin réparateur aux hydrolats de lavande et fleurs provençales qui redonne tout son éclat au teint.",
+        "duo": false
+      },
+      {
+        "id": "jeunesse-olive",
+        "category": "Soins du visage",
+        "name": "Jeunesse de la Presqu'île à l'Olive Dorée",
+        "duration": 90,
+        "price": 420,
+        "description": "Un rituel lissant et repulpant, concentré en antioxydants d'huile d'olive d'exception, pour un effet liftant immédiat.",
+        "duo": false
+      },
+      {
+        "id": "gommage-sel",
+        "category": "Soins du corps",
+        "name": "Gommage Ciselé au Sel Marin & Agrumes",
+        "duration": 45,
+        "price": 210,
+        "description": "Une exfoliation fine aux cristaux de sel marin et zestes de citron de Menton pour affiner le grain de peau.",
+        "duo": false
+      },
+      {
+        "id": "enveloppement-miel",
+        "category": "Soins du corps",
+        "name": "Enveloppement Onctueux au Miel de Maquis",
+        "duration": 60,
+        "price": 270,
+        "description": "Un baume nourrissant qui enveloppe le corps d'une douceur infinie et répare les peaux exposées au soleil.",
+        "duo": false
+      },
+      {
+        "id": "parenthese-azureenne",
+        "category": "Rituels duo",
+        "name": "Parenthèse Azuréenne",
+        "duration": 120,
+        "price": 850,
+        "description": "Gommage au sel, massage sur mesure à l'huile de néroli et bain d'hydrothérapie partagé, en suite privée (prix pour deux).",
+        "duo": true
+      },
+      {
+        "id": "symphonie-cap",
+        "category": "Rituels duo",
+        "name": "Symphonie du Cap au Couchant",
+        "duration": 150,
+        "price": 1100,
+        "description": "Soin du visage, massage complet aux baumes rares et dégustation privée sur terrasse, au coucher du soleil (prix pour deux).",
+        "duo": true
+      }
+    ]
+  }
+}

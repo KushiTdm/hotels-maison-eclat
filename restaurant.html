@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Le Cap | Maison Éclat</title>
+  <link rel="stylesheet" href="/src/css/typography.css">
+  <link rel="stylesheet" href="/src/css/animations.css">
+  <link rel="stylesheet" href="/src/css/main.css">
+  <link rel="stylesheet" href="/src/index.css">
+</head>
+<body>
+  <div class="loader"><div class="loader-logo">Maison Éclat</div></div>
+  <nav>
+    <div class="nav-logo logo">Maison Éclat</div>
+    <div class="nav-links">
+      <a href="/">Accueil</a>
+      <a href="/chambres.html">Chambres</a>
+      <a href="/experiences.html">Expériences</a>
+      <a href="/restaurant.html" class="active">Restaurant</a>
+      <a href="/spa.html">Spa</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <section class="hero" style="background-image: url('/images/hero-restaurant.webp'); height: 70vh;">
+    <div class="hero-content fade-in">
+      <p class="hero-subtitle label">Gastronomie ★★</p>
+      <h1 class="hero-title" style="font-size: clamp(3rem, 8vw, 8rem);">Restaurant<br>Le Cap</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label" style="color: var(--gold);">Cuisine méditerranéenne créative</p>
+        <h2 class="section-title">Deux étoiles Michelin</h2>
+        <div class="section-divider"></div>
+        <p style="max-width: 700px; margin: 2rem auto 0; color: var(--stone);">
+          Le chef Julien Archambaud célèbre les saveurs de la Méditerranée avec une créativité sans égale.
+          Chaque plat est une œuvre d'art gustative, sublimant les produits de nos producteurs locaux.
+        </p>
+        <blockquote class="lead-quote">
+          « La Méditerranée n'est pas un décor, c'est une matière vivante. Je cherche à en extraire la lumière,
+          la minéralité et la mémoire pour composer des assiettes qui parlent d'ici et d'aujourd'hui. »
+          <cite>Julien Archambaud, chef</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--ivory-warm);" id="menu">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label" style="color: var(--gold);">Menu dégustation</p>
+        <h2 class="section-title">Aurore Méditerranéenne</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="menu-board">
+        <div class="reveal">
+          <div class="menu-course"><span class="num">I</span><div><h4>Équilibre marin</h4><p>Gambero rosso de San Remo juste saisi, infusion de fenouil sauvage, perles d'huile d'olive de Nice.</p></div></div>
+          <div class="menu-course"><span class="num">II</span><div><h4>Minéralité &amp; agrumes</h4><p>Rouget de roche en carpaccio, vinaigrette au citron de Menton confit.</p></div></div>
+          <div class="menu-course"><span class="num">III</span><div><h4>Pétale d'or</h4><p>Fleur de courgette farcie au tourteau, bouillon d'artichaut à la verveine.</p></div></div>
+          <div class="menu-course"><span class="num">IV</span><div><h4>Profondeur terrestre</h4><p>Loup de mer rôti sur peau, mousseline de céleri fumé, condiment à la truffe d'été.</p></div></div>
+          <div class="menu-course"><span class="num">V</span><div><h4>Nectar de la garrigue</h4><p>Chèvre frais du Haut-Pays, herbes de la Riviera, miel de lavande.</p></div></div>
+          <div class="menu-course"><span class="num">VI</span><div><h4>Éclat d'agrumes</h4><p>Cœur glacé au citron de Menton, sablé aux pignons de pin, voile de fleur d'oranger.</p></div></div>
+        </div>
+
+        <aside class="menu-aside reveal">
+          <img src="/images/resto-dessert.webp" alt="Tarte au citron de Menton à la feuille d'or" loading="lazy">
+          <div class="price-board">
+            <div class="price-line"><span>Menu déjeuner</span><strong>145 €</strong></div>
+            <div class="price-line"><span>Menu dîner</span><strong>225 €</strong></div>
+            <div class="price-line"><span>Accords mets-vins · déjeuner</span><strong>+ 95 €</strong></div>
+            <div class="price-line"><span>Accords mets-vins · dîner</span><strong>+ 120 €</strong></div>
+            <button type="button" class="btn-submit" data-book="table">Réserver une table</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label" style="color: var(--gold);">Ambiances</p>
+        <h2 class="section-title">Quatre façons de dîner</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal"><div class="frame"><img src="/images/hero-restaurant.webp" alt="Salle panoramique" loading="lazy"></div><h4>La Salle Panoramique</h4><p>Un écrin de lumière aux teintes nacrées et sable, ouvert par de grandes baies sur les eaux du Cap Ferrat.</p></article>
+        <article class="feature-card reveal"><div class="frame"><img src="/images/resto-terrasse.webp" alt="Terrasse des Pins" loading="lazy"></div><h4>La Terrasse des Pins</h4><p>Une table suspendue entre ciel et mer, à l'ombre de pins parasols centenaires.</p></article>
+        <article class="feature-card reveal"><div class="frame"><img src="/images/resto-chef.webp" alt="Table du chef" loading="lazy"></div><h4>La Table du Chef</h4><p>Six places face à la cuisine ouverte, pour suivre le ballet de la brigade en direct.</p></article>
+        <article class="feature-card reveal"><div class="frame"><img src="/images/resto-cave.webp" alt="Cave voûtée" loading="lazy"></div><h4>La Cave Voûtée</h4><p>Plus de 800 références sous la pierre, avec dégustations privées sur réservation.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--ivory-warm);">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label" style="color: var(--gold);">Terroir</p>
+        <h2 class="section-title">Nos engagements</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="info-grid">
+        <div class="info-card reveal"><span class="label">Pêche locale</span><p>Poissons et crustacés exclusivement issus de pêcheurs de la côte niçoise et monégasque.</p></div>
+        <div class="info-card reveal"><span class="label">Domaines familiaux</span><p>Huile d'olive extra-vierge et agrumes de domaines familiaux des Alpes-Maritimes.</p></div>
+        <div class="info-card reveal"><span class="label">Potager du palace</span><p>Légumes, herbes et fleurs comestibles cultivés dans nos jardins et chez des maraîchers partenaires.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label" style="color: var(--gold);">Avant de venir</p>
+        <h2 class="section-title">Informations pratiques</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="info-grid">
+        <div class="info-card reveal"><span class="label">Horaires</span><p>Déjeuner : 12h15 – 13h45<br>Dîner : 19h30 – 21h30<br>Du mardi au samedi · fermé dimanche et lundi</p></div>
+        <div class="info-card reveal"><span class="label">Tenue</span><p>Tenue élégante requise. Veston recommandé pour ces messieurs le soir.</p></div>
+        <div class="info-card reveal"><span class="label">Réservation</span><p>Obligatoire. Annulation gratuite jusqu'à 48 h avant ; 50 % du menu entre 48 h et 24 h ; 100 % en deçà.</p></div>
+        <div class="info-card reveal"><span class="label">Régimes spéciaux</span><p>Végétarien, sans gluten, allergies : prévenez-nous au moins 48 h à l'avance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Une table vous attend</h2>
+    <p>Réservez votre déjeuner ou votre dîner au restaurant Le Cap.</p>
+    <button type="button" class="btn-submit" data-book="table">Réserver une table</button>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 class="logo">Maison Éclat</h3>
+          <p style="margin-top: 1.5rem; opacity: 0.8;">17 Avenue du Grand Hôtel<br>Saint-Jean-Cap-Ferrat</p>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="tel:+33493765000">+33 4 93 76 50 00</a></li>
+            <li><a href="mailto:reservations@maisoneclat.com">reservations@maisoneclat.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom"><p>&copy; 2024 Maison Éclat</p>
+          <p class="footer-credit">Site créé par <a href="https://neuraweb.fr" target="_blank" rel="noopener">neuraweb.fr</a></p>
+        </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/main.js"></script>
+  <script>setTimeout(() => document.querySelector('.loader').classList.add('hidden'), 1000);</script>
+</body>
+</html>

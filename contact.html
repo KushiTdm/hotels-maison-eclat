@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Contact | Maison Éclat</title>
+    <meta name="description" content="Contactez Maison Éclat pour toute demande de réservation ou d'information. Notre équipe est à votre disposition 24h/24.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="/src/css/typography.css">
+    <link rel="stylesheet" href="/src/css/animations.css">
+    <link rel="stylesheet" href="/src/css/main.css">
+    <link rel="stylesheet" href="/src/index.css">
+  </head>
+  <body>
+    <div class="loader">
+      <div class="loader-logo">Maison Éclat</div>
+    </div>
+
+    <div class="scroll-progress"></div>
+
+    <nav>
+      <div class="nav-logo logo">Maison Éclat</div>
+      <div class="nav-links">
+        <a href="/">Accueil</a>
+        <a href="/chambres.html">Chambres</a>
+        <a href="/experiences.html">Expériences</a>
+        <a href="/restaurant.html">Restaurant</a>
+        <a href="/spa.html">Spa</a>
+        <a href="/contact.html" class="active">Contact</a>
+      </div>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero" style="background-image: url('/images/hero-contact.webp'); height: 60vh;">
+        <div class="hero-content fade-in">
+          <p class="hero-subtitle label">Nous contacter</p>
+          <h1 class="hero-title" style="font-size: clamp(3rem, 8vw, 8rem);">À votre<br>service</h1>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2 class="section-title">Entrons en contact</h2>
+            <div class="section-divider"></div>
+            <p style="max-width: 700px; margin: 2rem auto; color: var(--stone);">
+              Notre équipe de conciergerie est disponible 24h/24 pour répondre à toutes vos demandes
+              et organiser votre séjour d'exception.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="reveal">
+              <form class="contact-form" data-contact-form novalidate>
+                <div style="margin-bottom: 2rem;">
+                  <label class="label" style="display: block; margin-bottom: 0.5rem; color: var(--gold);">Nom complet</label>
+                  <input type="text" name="nom" required style="width: 100%; padding: 1rem; border: 1px solid var(--stone); background: var(--ivory); font-family: var(--font-body);" placeholder="Jean Dupont">
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                  <label class="label" style="display: block; margin-bottom: 0.5rem; color: var(--gold);">Email</label>
+                  <input type="email" name="email" required style="width: 100%; padding: 1rem; border: 1px solid var(--stone); background: var(--ivory); font-family: var(--font-body);" placeholder="jean@example.com">
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                  <label class="label" style="display: block; margin-bottom: 0.5rem; color: var(--gold);">Téléphone</label>
+                  <input type="tel" name="telephone" style="width: 100%; padding: 1rem; border: 1px solid var(--stone); background: var(--ivory); font-family: var(--font-body);" placeholder="+33 6 12 34 56 78">
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                  <label class="label" style="display: block; margin-bottom: 0.5rem; color: var(--gold);">Type de demande</label>
+                  <select name="sujet" style="width: 100%; padding: 1rem; border: 1px solid var(--stone); background: var(--ivory); font-family: var(--font-body);">
+                    <option>Réservation de chambre</option>
+                    <option>Réservation restaurant</option>
+                    <option>Réservation spa</option>
+                    <option>Événement privé</option>
+                    <option>Autre demande</option>
+                  </select>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                  <label class="label" style="display: block; margin-bottom: 0.5rem; color: var(--gold);">Message</label>
+                  <textarea name="message" required rows="6" style="width: 100%; padding: 1rem; border: 1px solid var(--stone); background: var(--ivory); font-family: var(--font-body); resize: vertical;" placeholder="Décrivez votre demande..."></textarea>
+                </div>
+
+                <p class="form-error" role="alert" hidden></p>
+                <button type="submit" class="btn-explore" style="width: 100%; text-align: center; padding: 1rem;">
+                  Envoyer le message
+                </button>
+              </form>
+            </div>
+
+            <div class="reveal">
+              <div class="contact-info">
+                <h3 style="margin-bottom: 2rem;">Informations</h3>
+
+                <div style="margin-bottom: 3rem;">
+                  <p class="label" style="color: var(--gold); margin-bottom: 0.5rem;">Adresse</p>
+                  <p style="line-height: 1.8;">
+                    17 Avenue du Grand Hôtel<br>
+                    Saint-Jean-Cap-Ferrat<br>
+                    06230 France
+                  </p>
+                </div>
+
+                <div style="margin-bottom: 3rem;">
+                  <p class="label" style="color: var(--gold); margin-bottom: 0.5rem;">Téléphone</p>
+                  <p><a href="tel:+33493765000" style="color: var(--charcoal);">+33 4 93 76 50 00</a></p>
+                </div>
+
+                <div style="margin-bottom: 3rem;">
+                  <p class="label" style="color: var(--gold); margin-bottom: 0.5rem;">Email</p>
+                  <p><a href="mailto:reservations@maisoneclat.com" style="color: var(--charcoal);">reservations@maisoneclat.com</a></p>
+                </div>
+
+                <div style="margin-bottom: 3rem;">
+                  <p class="label" style="color: var(--gold); margin-bottom: 0.5rem;">Horaires</p>
+                  <p style="line-height: 1.8;">
+                    Réception : 24h/24<br>
+                    Check-in : 15h00<br>
+                    Check-out : 12h00
+                  </p>
+                </div>
+
+                <div class="section-divider" style="margin: 2rem 0;"></div>
+
+                <p style="font-size: 0.95rem; color: var(--stone); line-height: 1.8;">
+                  Pour les réservations de dernière minute ou les demandes urgentes,
+                  nous vous invitons à nous appeler directement.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3 class="logo">Maison Éclat</h3>
+            <p style="margin-top: 1.5rem; opacity: 0.8; line-height: 1.8;">
+              17 Avenue du Grand Hôtel<br>
+              Saint-Jean-Cap-Ferrat, 06230<br>
+              France
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Navigation</h3>
+            <ul>
+              <li><a href="/">Accueil</a></li>
+              <li><a href="/chambres.html">Chambres & Suites</a></li>
+              <li><a href="/experiences.html">Expériences</a></li>
+              <li><a href="/restaurant.html">Restaurant Le Cap</a></li>
+              <li><a href="/spa.html">Spa Lumière</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="#" data-info="conciergerie">Conciergerie 24h</a></li>
+              <li><a href="#" data-info="transferts">Transferts privés</a></li>
+              <li><a href="#" data-info="evenements">Événements privés</a></li>
+              <li><a href="/experiences.html#art">Collection d'Art</a></li>
+              <li><a href="/experiences.html#nautique">Club Nautique</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <ul>
+              <li><a href="tel:+33493765000">+33 4 93 76 50 00</a></li>
+              <li><a href="mailto:reservations@maisoneclat.com">reservations@maisoneclat.com</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2024 Maison Éclat. Tous droits réservés.<span class="footer-legal"> | <a href="#" data-info="mentions">Mentions légales</a> | <a href="#" data-info="confidentialite">Politique de confidentialité</a></span></p>
+        
+          <p class="footer-credit">Site créé par <a href="https://neuraweb.fr" target="_blank" rel="noopener">neuraweb.fr</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module">
+      setTimeout(() => {
+        document.querySelector('.loader').classList.add('hidden');
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+      }, 1000);
+    </script>
+  </body>
+</html>

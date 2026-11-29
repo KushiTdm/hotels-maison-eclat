@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Chambres & Suites | Maison Éclat</title>
+    <meta name="description" content="Découvrez nos chambres et suites d'exception avec vue sur la Méditerranée. Du marbre de Carrare aux soies brodées, chaque détail exprime le luxe absolu.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="/src/css/typography.css">
+    <link rel="stylesheet" href="/src/css/animations.css">
+    <link rel="stylesheet" href="/src/css/main.css">
+    <link rel="stylesheet" href="/src/index.css">
+  </head>
+  <body>
+    <div class="loader">
+      <div class="loader-logo">Maison Éclat</div>
+    </div>
+
+    <div class="scroll-progress"></div>
+
+    <nav>
+      <div class="nav-logo logo">Maison Éclat</div>
+      <div class="nav-links">
+        <a href="/">Accueil</a>
+        <a href="/chambres.html" class="active">Chambres</a>
+        <a href="/experiences.html">Expériences</a>
+        <a href="/restaurant.html">Restaurant</a>
+        <a href="/spa.html">Spa</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero" style="background-image: url('/images/hero-chambres.webp'); height: 70vh;">
+        <div class="hero-content fade-in">
+          <p class="hero-subtitle label">Hébergement</p>
+          <h1 class="hero-title" style="font-size: clamp(3rem, 8vw, 8rem);">Chambres<br>& Suites</h1>
+          <p>Un refuge d'élégance face à la Méditerranée</p>
+        </div>
+      </section>
+
+      <section class="section" id="all-rooms">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="label" style="color: var(--gold);">Collection complète</p>
+            <h2 class="section-title">Nos hébergements</h2>
+            <div class="section-divider"></div>
+            <p style="max-width: 700px; margin: 2rem auto; color: var(--stone);">
+              Chaque espace a été conçu comme une œuvre d'art habitable, mariant l'artisanat d'excellence
+              et le confort moderne. De la chambre intimiste à la villa panoramique, vivez l'exception.
+            </p>
+          </div>
+
+          <div class="rooms-grid" id="all-rooms-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" style="background: var(--ivory-warm);">
+        <div class="container">
+          <div class="editorial-block">
+            <div class="image-wrapper reveal">
+              <img src="/images/detail-bath.webp"
+                   alt="Détails luxueux"
+                   loading="lazy">
+            </div>
+            <div class="text-card reveal">
+              <p class="label" style="color: var(--gold); margin-bottom: 1.5rem;">Confort absolu</p>
+              <h3 class="subsection-title" style="margin-bottom: 1.5rem;">Équipements premium</h3>
+              <ul style="list-style: none; color: var(--stone); line-height: 2.2;">
+                <li>→ Literie sur-mesure Savoir Beds</li>
+                <li>→ Salle de bain en marbre de Carrare</li>
+                <li>→ Système domotique intégral</li>
+                <li>→ Minibar premium & cave à vins</li>
+                <li>→ Service Butler 24h/24</li>
+                <li>→ Terrasse ou balcon privé</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3 class="logo">Maison Éclat</h3>
+            <p style="margin-top: 1.5rem; opacity: 0.8; line-height: 1.8;">
+              17 Avenue du Grand Hôtel<br>
+              Saint-Jean-Cap-Ferrat, 06230<br>
+              France
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Navigation</h3>
+            <ul>
+              <li><a href="/">Accueil</a></li>
+              <li><a href="/chambres.html">Chambres & Suites</a></li>
+              <li><a href="/experiences.html">Expériences</a></li>
+              <li><a href="/restaurant.html">Restaurant Le Cap</a></li>
+              <li><a href="/spa.html">Spa Lumière</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="#" data-info="conciergerie">Conciergerie 24h</a></li>
+              <li><a href="#" data-info="transferts">Transferts privés</a></li>
+              <li><a href="#" data-info="evenements">Événements privés</a></li>
+              <li><a href="/experiences.html#art">Collection d'Art</a></li>
+              <li><a href="/experiences.html#nautique">Club Nautique</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <ul>
+              <li><a href="tel:+33493765000">+33 4 93 76 50 00</a></li>
+              <li><a href="mailto:reservations@maisoneclat.com">reservations@maisoneclat.com</a></li>
+              <li style="margin-top: 1.5rem;"><a href="/contact.html">Formulaire de contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2024 Maison Éclat. Tous droits réservés.<span class="footer-legal"> | <a href="#" data-info="mentions">Mentions légales</a> | <a href="#" data-info="confidentialite">Politique de confidentialité</a></span></p>
+        
+          <p class="footer-credit">Site créé par <a href="https://neuraweb.fr" target="_blank" rel="noopener">neuraweb.fr</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module">
+      async function loadAllRooms() {
+        try {
+          const res = await fetch('/data.json');
+          const data = await res.json();
+          const container = document.getElementById('all-rooms-grid');
+
+          if (container) {
+            container.innerHTML = data.rooms.map(room => `
+              <article class="room-card reveal" data-category="${room.category}">
+                <div class="room-image">
+                  <img src="${room.image}"
+                       alt="${room.name}"
+                       loading="lazy">
+                  ${room.featured ? '<span class="badge-featured">Featured</span>' : ''}
+                  ${!room.available ? '<span class="badge-unavailable">Complet</span>' : ''}
+                </div>
+                <div class="room-info">
+                  <span class="room-category category">${room.category}</span>
+                  <h3 class="room-name">${room.name}</h3>
+                  <p class="room-size">${room.size} m² · ${room.view} · ${room.maxGuests} personnes</p>
+                  <p style="color: var(--stone); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6;">${room.description}</p>
+                  <div style="margin-bottom: 1.5rem;">
+                    ${room.amenities.slice(0, 3).map(a => `<span class="label" style="display: inline-block; background: var(--ivory-warm); padding: 0.3rem 0.8rem; margin: 0.2rem; font-size: 0.65rem;">${a}</span>`).join('')}
+                  </div>
+                  <p class="room-price">
+                    <span class="price-amount">${room.pricePerNight.toLocaleString('fr-FR')}</span>
+                    <span class="price-unit">€ / nuit</span>
+                  </p>
+                  <div class="room-actions">
+                    <button type="button" class="btn-explore" data-details="room:${room.id}">Détails</button>
+                    <button type="button" class="btn-explore" data-book="room:${room.id}">${room.available ? 'Réserver' : 'Liste d\'attente'}</button>
+                  </div>
+                </div>
+              </article>
+            `).join('');
+
+            setTimeout(() => {
+              const revealElements = document.querySelectorAll('.reveal');
+              const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                  }
+                });
+              }, { threshold: 0.1 });
+              revealElements.forEach(el => revealObserver.observe(el));
+            }, 100);
+          }
+
+          setTimeout(() => {
+            document.querySelector('.loader').classList.add('hidden');
+          }, 1000);
+        } catch (error) {
+          console.error('Error loading rooms:', error);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadAllRooms);
+      } else {
+        loadAllRooms();
+      }
+    </script>
+  </body>
+</html>
