@@ -11,6 +11,7 @@ export default defineConfig({
         experiences: resolve(__dirname, 'experiences.html'),
         restaurant: resolve(__dirname, 'restaurant.html'),
         spa: resolve(__dirname, 'spa.html'),
+        admin: resolve(__dirname, 'admin.html'),
       },
     },
   },

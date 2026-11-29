@@ -1,9 +1,9 @@
 import { initTestimonialCarousel } from './testimonials.js';
+import { getHotelData } from './portfolio.js';
 
 async function loadHotelData() {
   try {
-    const res = await fetch('/data.json');
-    const data = await res.json();
+    const data = await getHotelData();
 
     renderRooms(data.rooms);
     renderExperiences(data.experiences);

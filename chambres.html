@@ -145,10 +145,10 @@
 
     <script type="module" src="/src/js/main.js"></script>
     <script type="module">
+      import { getHotelData } from '/src/js/portfolio.js';
       async function loadAllRooms() {
         try {
-          const res = await fetch('/data.json');
-          const data = await res.json();
+          const data = await getHotelData();
           const container = document.getElementById('all-rooms-grid');
 
           if (container) {
