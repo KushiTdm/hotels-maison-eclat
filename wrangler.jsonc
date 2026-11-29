@@ -8,7 +8,7 @@
     "not_found_handling": "404-page",
     // Le Worker ne s'exécute que pour l'espace admin ; le site public reste servi
     // directement par le CDN (aucun coût, aucune latence ajoutée).
-    "run_worker_first": ["/admin", "/admin/*", "/admin.html"]
+    "run_worker_first": ["/admin", "/admin/*", "/admin.html", "/sejour", "/sejour/*"]
   },
   "vars": {
     "PORTFOLIO_API": "https://itrsqfuqzatqxhlorlzc.supabase.co/functions/v1/portfolio",

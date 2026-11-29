@@ -3,6 +3,7 @@
 // Données de démonstration effacées automatiquement sous 1 heure.
 
 import { api, getHotelData, siteLang } from './portfolio.js';
+import { cardGallery, initGalleries } from './gallery.js';
 
 const DAY = 86400000;
 const LANG = siteLang();
@@ -10,6 +11,7 @@ const LOCALE = { fr: 'fr-FR', es: 'es-ES', en: 'en-GB' }[LANG];
 
 const T = {
   fr: {
+    next: 'Continuer', back: 'Retour', step: 'Étape', stDates: 'Dates', stContact: 'Coordonnées', stRequests: 'Demandes', stTreatment: 'Soin et date', stTime: 'Horaire', stTable: 'Votre table', stExperience: 'Votre demande',
     desiredDate: 'Date souhaitée', participants: 'Participants', person: 'personne', persons2: 'personnes', details: 'Précisions', detailsPh: 'Vos envies, horaires préférés…',
     sendRequest: 'Envoyer ma demande', expHead: 'Demande transmise à la conciergerie',
     date: 'Date', covers: 'Couverts', cover: 'couvert', coversPl: 'couverts', service: 'Service', time: 'Heure', pairing: 'Accords mets-vins', noPairing: 'Sans accords', withPairing: 'Avec accords (6 verres)',
@@ -41,6 +43,7 @@ const T = {
     },
   },
   es: {
+    next: 'Continuar', back: 'Atrás', step: 'Paso', stDates: 'Fechas', stContact: 'Sus datos', stRequests: 'Peticiones', stTreatment: 'Tratamiento y fecha', stTime: 'Horario', stTable: 'Su mesa', stExperience: 'Su solicitud',
     desiredDate: 'Fecha deseada', participants: 'Participantes', person: 'persona', persons2: 'personas', details: 'Detalles', detailsPh: 'Sus deseos, horarios preferidos…',
     sendRequest: 'Enviar mi solicitud', expHead: 'Solicitud enviada a la conserjería',
     date: 'Fecha', covers: 'Comensales', cover: 'comensal', coversPl: 'comensales', service: 'Servicio', time: 'Hora', pairing: 'Maridaje', noPairing: 'Sin maridaje', withPairing: 'Con maridaje (6 copas)',
@@ -72,6 +75,7 @@ const T = {
     },
   },
   en: {
+    next: 'Continue', back: 'Back', step: 'Step', stDates: 'Dates', stContact: 'Your details', stRequests: 'Requests', stTreatment: 'Treatment & date', stTime: 'Time', stTable: 'Your table', stExperience: 'Your request',
     desiredDate: 'Preferred date', participants: 'Participants', person: 'person', persons2: 'people', details: 'Details', detailsPh: 'Your wishes, preferred times…',
     sendRequest: 'Send my request', expHead: 'Request sent to the concierge',
     date: 'Date', covers: 'Guests', cover: 'guest', coversPl: 'guests', service: 'Service', time: 'Time', pairing: 'Wine pairing', noPairing: 'No pairing', withPairing: 'With pairing (6 glasses)',
@@ -189,24 +193,40 @@ const contactFields = (withPhone = false) => `
     ${input('nom', T.name, 'required autocomplete="name" maxlength="80" placeholder="Jean Dupont"')}
     ${input('email', T.email, 'type="email" required autocomplete="email" maxlength="200" placeholder="jean@example.com"')}
   </div>
-  ${withPhone ? input('tel', T.phone, 'type="tel" autocomplete="tel" maxlength="30"') : ''}
-  ${honeypot}`;
+  ${withPhone ? input('tel', T.phone, 'type="tel" autocomplete="tel" maxlength="30"') : ''}`;
 
 /* ---------- Formulaire générique ---------- */
 
-function formView({ fields, summary, submitLabel, validate, confirm }) {
+// Assistant par étapes : chaque étape tient dans l'écran d'un téléphone ;
+// le récapitulatif et les boutons restent fixés en bas.
+function formView({ fields, steps, summary, submitLabel, validate, confirm }) {
+  steps = steps || [{ label: '', fields }];
+  const multi = steps.length > 1;
   const root = html(`
-    <form class="modal-form" novalidate>
-      ${fields}
-      ${summary ? '<div class="form-summary" aria-live="polite"></div>' : ''}
-      <p class="form-error" role="alert" hidden></p>
-      <button type="submit" class="btn-submit">${submitLabel}</button>
-      <p class="form-note">${T.demo}</p>
+    <form class="modal-form wizard" novalidate>
+      ${multi ? `<div class="wizard-progress"><span class="wizard-label"></span><div class="wizard-bar"><i></i></div></div>` : ''}
+      <div class="wizard-steps">
+        ${steps.map((st, i) => `<fieldset class="wizard-step" data-step="${i}" ${i ? 'hidden' : ''}><legend class="sr-only">${esc(st.label)}</legend>${st.fields}</fieldset>`).join('')}
+      </div>
+      <div class="wizard-foot">
+        ${summary ? '<div class="form-summary" aria-live="polite"></div>' : ''}
+        <p class="form-error" role="alert" hidden></p>
+        <div class="wizard-actions">
+          ${multi ? `<button type="button" class="btn-back" hidden>${T.back}</button>` : ''}
+          <button type="submit" class="btn-submit">${multi ? T.next : submitLabel}</button>
+        </div>
+        <p class="form-note">${T.demo}</p>
+      </div>
+      ${honeypot}
     </form>`);
   const form = root.querySelector('form');
   const errorEl = form.querySelector('.form-error');
   const summaryEl = form.querySelector('.form-summary');
   const submit = form.querySelector('.btn-submit');
+  const back = form.querySelector('.btn-back');
+  const stepEls = [...form.querySelectorAll('.wizard-step')];
+  let current = 0;
+  let finalLabel = submitLabel;
 
   const values = () => Object.fromEntries(new FormData(form).entries());
   const showError = message => {
@@ -217,31 +237,59 @@ function formView({ fields, summary, submitLabel, validate, confirm }) {
     if (summaryEl) summary(values(), summaryEl, form);
     showError('');
   };
+  // Le libellé final peut changer (ex. « liste d'attente ») : on le mémorise.
+  form.setFinalLabel = label => {
+    finalLabel = label;
+    if (current === steps.length - 1) submit.textContent = label;
+  };
+  const go = i => {
+    current = i;
+    stepEls.forEach((el, k) => { el.hidden = k !== i; });
+    if (multi) {
+      form.querySelector('.wizard-label').textContent = `${T.step} ${i + 1}/${steps.length} · ${steps[i].label}`;
+      form.querySelector('.wizard-bar i').style.width = `${((i + 1) / steps.length) * 100}%`;
+      back.hidden = i === 0;
+    }
+    submit.textContent = i === steps.length - 1 ? finalLabel : T.next;
+    showError('');
+    form.querySelector('.wizard-steps').scrollTop = 0;
+    const first = stepEls[i].querySelector('input:not([type=hidden]):not([name=website]), select, textarea');
+    if (i > 0 && first && window.matchMedia('(hover: hover)').matches) first.focus();
+  };
+  const checkStep = (i, v) => {
+    const scope = stepEls[i];
+    const missing = [...scope.querySelectorAll('[required]')].find(el => !String(el.value).trim());
+    if (missing) { missing.focus(); return T.required; }
+    const email = scope.querySelector('[name=email]');
+    if (email && !/^\S+@\S+\.\S+$/.test(v.email || '')) { email.focus(); return T.badEmail; }
+    return steps[i].validate?.(v) || '';
+  };
+
   form.addEventListener('input', refresh);
   form.addEventListener('change', refresh);
+  back?.addEventListener('click', () => go(current - 1));
+  go(0);
   refresh();
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (submit.disabled) return;
     const v = values();
-    const missing = [...form.elements].find(el => el.name && el.required && !String(el.value).trim());
-    const badEmail = form.elements.email && !/^\S+@\S+\.\S+$/.test(v.email || '');
-    const message = missing ? T.required : badEmail ? T.badEmail : validate?.(v);
-    if (message) {
-      showError(message);
-      (missing || (badEmail && form.elements.email))?.focus();
-      return;
-    }
+    const message = checkStep(current, v) || (current === steps.length - 1 ? validate?.(v) : '');
+    if (message) return showError(message);
+    if (current < steps.length - 1) return go(current + 1);
     const label = submit.textContent;
     submit.disabled = true;
+    if (back) back.disabled = true;
     submit.textContent = T.sending;
     try {
       const result = await confirm(v);
+      form.closest('.modal')?.classList.add('is-done');
       form.replaceWith(confirmationView(result));
     } catch (err) {
       showError(errorText(err));
       submit.disabled = false;
+      if (back) back.disabled = false;
       submit.textContent = label;
     }
   });
@@ -271,6 +319,7 @@ async function sendLead(kind, v, payload) {
 
 function roomDetails(room) {
   const body = html(`
+    <div class="modal-gallery">${cardGallery(room)}</div>
     <p class="modal-lead">${esc(room.description)}</p>
     <dl class="spec-grid">
       <div><dt>${T.size}</dt><dd>${room.size} m²</dd></div>
@@ -285,7 +334,8 @@ function roomDetails(room) {
       <p class="room-price"><span class="price-amount">${room.pricePerNight.toLocaleString(LOCALE)}</span> <span class="price-unit">${T.perNight}</span></p>
       <button type="button" class="btn-submit" data-book="room:${room.id}">${room.available ? T.book : T.waitlist}</button>
     </div>`);
-  openModal({ eyebrow: room.category, title: room.name, image: room.image, body });
+  openModal({ eyebrow: room.category, title: room.name, body });
+  initGalleries(body);
 }
 
 function roomBooking(room) {
@@ -309,7 +359,7 @@ function roomBooking(room) {
         const q = await api('quote', { method: 'POST', body: { item: room.id, arrival: v.arrivee, departure: v.depart } });
         if (seq !== quoteSeq) return;
         el.innerHTML = `<span>${plural(q.nights, T.night, T.nights)} · ${q.available ? T.available : T.full}</span><strong>${money(q.total)}</strong>`;
-        submit.textContent = q.available ? T.send : T.sendWait;
+        form.setFinalLabel(q.available ? T.send : T.sendWait);
       } catch {
         if (seq !== quoteSeq) return;
         el.innerHTML = `<span>${plural(n, T.night, T.nights)} × ${money(room.pricePerNight)}</span><strong>${money(n * room.pricePerNight)}</strong>`;
@@ -318,14 +368,16 @@ function roomBooking(room) {
   };
 
   const body = formView({
-    fields: `
-      <div class="field-row">
-        ${input('arrivee', T.arrival, `type="date" required min="${inDays(0)}" value="${inDays(14)}"`)}
-        ${input('depart', T.departure, `type="date" required min="${inDays(1)}" value="${inDays(17)}"`)}
-      </div>
-      ${select('voyageurs', T.guests, range(1, room.maxGuests, T.guest, T.guestPl), Math.min(2, room.maxGuests))}
-      ${contactFields(true)}
-      ${textarea('demandes', T.requests, `maxlength="500" placeholder="${esc(T.requestsPh)}"`)}`,
+    steps: [
+      { label: T.stDates, validate: v => (nights(v) < 1 ? T.badDates : ''), fields: `
+        <div class="field-row">
+          ${input('arrivee', T.arrival, `type="date" required min="${inDays(0)}" value="${inDays(14)}"`)}
+          ${input('depart', T.departure, `type="date" required min="${inDays(1)}" value="${inDays(17)}"`)}
+        </div>
+        ${select('voyageurs', T.guests, range(1, room.maxGuests, T.guest, T.guestPl), Math.min(2, room.maxGuests))}` },
+      { label: T.stContact, fields: contactFields(true) },
+      { label: T.stRequests, fields: textarea('demandes', T.requests, `maxlength="500" rows="4" placeholder="${esc(T.requestsPh)}"`) },
+    ],
     summary,
     submitLabel: room.available ? T.send : T.sendWait,
     validate: v => (nights(v) < 1 ? T.badDates : ''),
@@ -358,14 +410,16 @@ function roomBooking(room) {
 
 function experienceBooking(exp) {
   const body = formView({
-    fields: `
-      <p class="modal-lead">${esc(exp.description)}</p>
-      <div class="field-row">
-        ${input('date', T.desiredDate, `type="date" required min="${inDays(1)}" value="${inDays(7)}"`)}
-        ${select('participants', T.participants, range(1, 8, T.person, T.persons2), 2)}
-      </div>
-      ${contactFields(true)}
-      ${textarea('message', T.details, `maxlength="500" placeholder="${esc(T.detailsPh)}"`)}`,
+    steps: [
+      { label: T.stExperience, fields: `
+        <p class="modal-lead clamp3">${esc(exp.description)}</p>
+        <div class="field-row">
+          ${input('date', T.desiredDate, `type="date" required min="${inDays(1)}" value="${inDays(7)}"`)}
+          ${select('participants', T.participants, range(1, 8, T.person, T.persons2), 2)}
+        </div>
+        ${textarea('message', T.details, `maxlength="500" rows="3" placeholder="${esc(T.detailsPh)}"`)}` },
+      { label: T.stContact, fields: contactFields(true) },
+    ],
     submitLabel: T.sendRequest,
     confirm: async v => {
       const r = await sendLead('experience', v, { experience: exp.title, date: v.date, participants: v.participants, message: v.message });
@@ -394,26 +448,26 @@ function tableBooking() {
     return Number(v.couverts) * (s.menu + (v.accords === 'oui' ? s.wine : 0));
   };
   const body = formView({
-    fields: `
-      <div class="field-row">
-        ${input('date', T.date, `type="date" required min="${inDays(1)}" value="${inDays(10)}"`)}
-        ${select('couverts', T.covers, range(1, 8, T.cover, T.coversPl), 2)}
-      </div>
-      <div class="field-row">
-        ${select('service', T.service, Object.entries(SERVICES).map(([k, s]) => [k, s.label]), 'diner')}
-        ${select('heure', T.time, SERVICES.diner.times.map(t => [t, fmtTime(t)]), '20:00')}
-      </div>
-      ${select('accords', T.pairing, [['non', T.noPairing], ['oui', T.withPairing]], 'non')}
-      ${contactFields(true)}
-      ${textarea('regime', T.diet, `maxlength="500" placeholder="${esc(T.dietPh)}"`)}`,
+    steps: [
+      { label: T.stTable, validate: v => {
+          const day = new Date(`${v.date}T12:00:00`).getDay();
+          return day === 0 || day === 1 ? T.closedDays : '';
+        }, fields: `
+        <div class="field-row">
+          ${input('date', T.date, `type="date" required min="${inDays(1)}" value="${inDays(10)}"`)}
+          ${select('couverts', T.covers, range(1, 8, T.cover, T.coversPl), 2)}
+        </div>
+        <div class="field-row">
+          ${select('service', T.service, Object.entries(SERVICES).map(([k, s]) => [k, s.label]), 'diner')}
+          ${select('heure', T.time, SERVICES.diner.times.map(t => [t, fmtTime(t)]), '20:00')}
+        </div>
+        ${select('accords', T.pairing, [['non', T.noPairing], ['oui', T.withPairing]], 'non')}` },
+      { label: T.stContact, fields: `${contactFields(true)}${textarea('regime', T.diet, `maxlength="500" rows="2" placeholder="${esc(T.dietPh)}"`)}` },
+    ],
     summary: (v, el) => {
       el.innerHTML = `<span>${T.tastingMenu} ${money(SERVICES[v.service].menu)} ${T.perPerson}</span><strong>${money(total(v))}</strong>`;
     },
     submitLabel: T.bookTable,
-    validate: v => {
-      const day = new Date(`${v.date}T12:00:00`).getDay();
-      return day === 0 || day === 1 ? T.closedDays : '';
-    },
     confirm: async v => {
       const r = await sendLead('restaurant', v, {
         date: v.date, heure: v.heure, couverts: v.couverts, service: v.service, accords: v.accords, message: v.regime,
@@ -472,20 +526,21 @@ async function spaBooking(treatmentId) {
   };
 
   const body = formView({
-    fields: `
-      ${select('soin', T.treatment, spa.treatments.map(t => [t.id, `${t.name} · ${t.duration} min${t.duo ? ` · ${T.duo}` : ''}`]), find(treatmentId).id)}
-      ${input('date', T.date, `type="date" required min="${inDays(0)}" max="${inDays(90)}" value="${inDays(1)}"`)}
-      <div class="field"><span class="label">${T.chooseSlot}</span><div class="slot-grid" role="group" aria-label="${esc(T.chooseSlot)}"></div></div>
-      <input type="hidden" name="heure" value="">
-      ${contactFields(true)}
-      ${textarea('notes', T.notes, `maxlength="500" placeholder="${esc(T.notesPh)}"`)}`,
+    steps: [
+      { label: T.stTreatment, fields: `
+        ${select('soin', T.treatment, spa.treatments.map(t => [t.id, `${t.name} · ${t.duration} min${t.duo ? ` · ${T.duo}` : ''}`]), find(treatmentId).id)}
+        ${input('date', T.date, `type="date" required min="${inDays(0)}" max="${inDays(90)}" value="${inDays(1)}"`)}` },
+      { label: T.stTime, validate: v => (v.heure ? '' : T.chooseSlot), fields: `
+        <div class="field"><span class="label">${T.chooseSlot}</span><div class="slot-grid" role="group" aria-label="${esc(T.chooseSlot)}"></div></div>
+        <input type="hidden" name="heure" value="">` },
+      { label: T.stContact, fields: `${contactFields(true)}${textarea('notes', T.notes, `maxlength="500" rows="2" placeholder="${esc(T.notesPh)}"`)}` },
+    ],
     summary: (v, el, form) => {
       const t = find(v.soin);
       el.innerHTML = `<span>${v.heure ? `${fmtTime(v.heure)}&nbsp;· ` : ''}${t.duration}&nbsp;min</span><strong>${money(t.price)}${t.duo ? ` ${T.forTwo}` : ''}</strong>`;
       loadSlots(form, v);
     },
     submitLabel: T.bookTreatment,
-    validate: v => (v.heure ? '' : T.chooseSlot),
     confirm: async v => {
       const t = find(v.soin);
       try {

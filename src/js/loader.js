@@ -1,24 +1,22 @@
 import { initTestimonialCarousel } from './testimonials.js';
-import { getHotelData } from './portfolio.js';
+import { onHotelData } from './portfolio.js';
+import { cardGallery, initGalleries } from './gallery.js';
 
-async function loadHotelData() {
-  try {
-    const data = await getHotelData();
-
+function loadHotelData() {
+  let first = true;
+  onHotelData((data, update) => {
     renderRooms(data.rooms);
-    renderExperiences(data.experiences);
-    renderTestimonials(data.testimonials);
-
-    setTimeout(() => {
-      initScrollReveal();
-      hideLoader();
-    }, 1000);
-
-    return data;
-  } catch (error) {
+    if (first) {
+      renderExperiences(data.experiences);
+      renderTestimonials(data.testimonials);
+      first = false;
+    }
+    initScrollReveal(update);
+    hideLoader();
+  }).catch(error => {
     console.error('Error loading hotel data:', error);
     hideLoader();
-  }
+  });
 }
 
 function renderRooms(rooms) {
@@ -30,10 +28,7 @@ function renderRooms(rooms) {
   container.innerHTML = featured.map(room => `
     <article class="room-card reveal" data-category="${room.category}">
       <div class="room-image">
-        <img src="${room.image}"
-             alt="${room.name}"
-             loading="lazy"
-             width="800" height="600">
+        ${cardGallery(room)}
         ${room.featured ? '<span class="badge-featured">Featured</span>' : ''}
         ${!room.available ? '<span class="badge-unavailable">Complet</span>' : ''}
       </div>
@@ -49,6 +44,7 @@ function renderRooms(rooms) {
       </div>
     </article>
   `).join('');
+  initGalleries(container);
 }
 
 function renderExperiences(experiences) {
@@ -111,8 +107,9 @@ function renderTestimonials(testimonials) {
   initTestimonialCarousel(container.querySelector('.testimonial-carousel'));
 }
 
-function initScrollReveal() {
-  const revealElements = document.querySelectorAll('.reveal');
+function initScrollReveal(update = false) {
+  const revealElements = document.querySelectorAll('.reveal:not(.visible)');
+  if (update) revealElements.forEach(el => { if (el.closest('#rooms-grid')) el.classList.add('visible'); });
 
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {

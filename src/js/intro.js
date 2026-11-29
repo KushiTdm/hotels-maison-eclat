@@ -1,53 +1,30 @@
+// Intro de l'accueil : le texte n'attend plus la fin de la vidéo.
+// - le contenu apparaît dès que le loader s'efface (≈ 0,5 s, ou tout de suite si
+//   la page a déjà été vue pendant la visite) ;
+// - la vidéo ne se charge que sur grand écran, connexion normale et sans
+//   préférence « réduire les animations » : sur mobile, l'image d'affiche suffit.
 const body = document.body;
 const video = document.querySelector('.hero-video');
-
-const LOADER_DELAY = 1300;   // laisse le loader disparaître avant de lancer la vidéo
-const START_TIMEOUT = 8000;  // vidéo jamais démarrée (autoplay bloqué, fichier absent…)
+const seen = document.documentElement.classList.contains('seen');
 
 function revealHero() {
   if (!body.classList.contains('intro')) return;
   body.classList.remove('intro');
   body.classList.add('intro-done');
-  window.removeEventListener('wheel', revealHero);
-  window.removeEventListener('touchmove', revealHero);
-  window.removeEventListener('keydown', revealHero);
 }
 
-function whenLoaded() {
-  return new Promise(resolve => {
-    if (video.readyState >= 3) return resolve();
-    video.addEventListener('canplay', resolve, { once: true });
-  });
+function wantsVideo() {
+  if (!video) return false;
+  const conn = navigator.connection || {};
+  if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return false;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  return window.matchMedia('(min-width: 900px)').matches;
 }
 
-function initIntro() {
-  if (!body.classList.contains('intro')) return;
+setTimeout(revealHero, seen ? 0 : 500);
 
-  if (!video) {
-    revealHero();
-    return;
-  }
-
-  video.addEventListener('ended', revealHero);
-  video.addEventListener('error', revealHero);
-  video.querySelector('source')?.addEventListener('error', revealHero);
-
-  // Le garde-fou ne démarre qu'une fois la lecture réellement lancée.
-  const startTimer = setTimeout(revealHero, START_TIMEOUT);
-  video.addEventListener('playing', () => {
-    clearTimeout(startTimer);
-    setTimeout(revealHero, (video.duration + 2) * 1000);
-  }, { once: true });
-
-  const loaderDelay = new Promise(resolve => setTimeout(resolve, LOADER_DELAY));
-  Promise.all([whenLoaded(), loaderDelay])
-    .then(() => video.play())
-    .catch(revealHero);
-
-  // L'utilisateur peut passer l'intro en faisant défiler la page.
-  window.addEventListener('wheel', revealHero, { passive: true });
-  window.addEventListener('touchmove', revealHero, { passive: true });
-  window.addEventListener('keydown', revealHero);
+if (wantsVideo()) {
+  video.preload = 'auto';
+  video.load();
+  video.addEventListener('canplay', () => video.play().catch(() => {}), { once: true });
 }
-
-initIntro();

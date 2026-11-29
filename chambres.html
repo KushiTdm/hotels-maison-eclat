@@ -2,13 +2,17 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
+    <script>try{if(sessionStorage.getItem('me-seen'))document.documentElement.classList.add('seen');sessionStorage.setItem('me-seen','1')}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap"></noscript>
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin*"}}]},"eagerness":"moderate"}]}</script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Chambres & Suites | Maison Éclat</title>
     <meta name="description" content="Découvrez nos chambres et suites d'exception avec vue sur la Méditerranée. Du marbre de Carrare aux soies brodées, chaque détail exprime le luxe absolu.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link rel="stylesheet" href="/src/css/typography.css">
     <link rel="stylesheet" href="/src/css/animations.css">
@@ -145,19 +149,18 @@
 
     <script type="module" src="/src/js/main.js"></script>
     <script type="module">
-      import { getHotelData } from '/src/js/portfolio.js';
-      async function loadAllRooms() {
+      import { onHotelData } from '/src/js/portfolio.js';
+      import { cardGallery, initGalleries } from '/src/js/gallery.js';
+      function loadAllRooms() { onHotelData(render).catch(e => console.error(e)); }
+      function render(data, update) {
         try {
-          const data = await getHotelData();
           const container = document.getElementById('all-rooms-grid');
 
           if (container) {
             container.innerHTML = data.rooms.map(room => `
               <article class="room-card reveal" data-category="${room.category}">
                 <div class="room-image">
-                  <img src="${room.image}"
-                       alt="${room.name}"
-                       loading="lazy">
+                  ${cardGallery(room)}
                   ${room.featured ? '<span class="badge-featured">Featured</span>' : ''}
                   ${!room.available ? '<span class="badge-unavailable">Complet</span>' : ''}
                 </div>
@@ -181,8 +184,10 @@
               </article>
             `).join('');
 
+            initGalleries(container);
+            if (update) container.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
             setTimeout(() => {
-              const revealElements = document.querySelectorAll('.reveal');
+              const revealElements = document.querySelectorAll('.reveal:not(.visible)');
               const revealObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                   if (entry.isIntersecting) {
@@ -191,12 +196,9 @@
                 });
               }, { threshold: 0.1 });
               revealElements.forEach(el => revealObserver.observe(el));
-            }, 100);
+            }, 0);
           }
-
-          setTimeout(() => {
-            document.querySelector('.loader').classList.add('hidden');
-          }, 1000);
+          document.querySelector('.loader')?.classList.add('hidden');
         } catch (error) {
           console.error('Error loading rooms:', error);
         }

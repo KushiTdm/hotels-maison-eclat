@@ -2,6 +2,13 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
+    <script>try{if(sessionStorage.getItem('me-seen'))document.documentElement.classList.add('seen');sessionStorage.setItem('me-seen','1')}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap"></noscript>
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin*"}}]},"eagerness":"moderate"}]}</script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Maison Éclat | Hôtel de Luxe 5 Étoiles — Cap Ferrat, Côte d'Azur</title>
@@ -52,9 +59,6 @@
       "image": "https://www.maisoneclat.com/images/hero-home.webp"
     }
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       <noscript><style>body.intro nav, body.intro .hero-content > *, body.intro .scroll-indicator { opacity: 1; } body.intro .hero::before { opacity: 1; }</style></noscript>
   </head>
   <body class="intro">
@@ -83,7 +87,7 @@
 
     <main>
       <section class="hero" style="background-image: url('/images/hero-home.webp');">
-        <video class="hero-video" muted playsinline preload="auto" poster="/images/hero-home.webp" aria-hidden="true">
+        <video class="hero-video" muted playsinline preload="none" poster="/images/hero-home.webp" aria-hidden="true">
           <source src="/video/hero-home.mp4" type="video/mp4">
         </video>
         <div class="hero-content fade-in">

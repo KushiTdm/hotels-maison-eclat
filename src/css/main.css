@@ -1775,3 +1775,99 @@ nav.scrolled .hamburger.open span,
 .slot-btn.on { background: var(--charcoal); color: var(--gold-light); border-color: var(--charcoal); }
 .slot-btn:disabled { opacity: 0.35; text-decoration: line-through; cursor: not-allowed; }
 .slot-msg { grid-column: 1 / -1; font-size: 0.88rem; color: var(--stone); padding: 0.6rem 0; }
+
+/* ---------- Assistant de réservation (étapes) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wizard-step { border: 0; padding: 0; margin: 0; min-width: 0; }
+.wizard-step[hidden] { display: none; }
+.wizard-progress { margin-bottom: 1.2rem; }
+.wizard-label { display: block; font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 0.45rem; }
+.wizard-bar { height: 3px; background: var(--ivory-warm); border-radius: 2px; overflow: hidden; }
+.wizard-bar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width 0.3s ease; }
+.wizard-foot { margin-top: 1.2rem; }
+.wizard-actions { display: flex; gap: 0.6rem; }
+.wizard-actions .btn-submit { flex: 1; margin-top: 0; }
+.btn-back {
+  flex: 0 0 auto; min-height: 48px; padding: 0 1.2rem; border: 1px solid rgba(26, 26, 24, 0.25); background: transparent;
+  font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--charcoal); cursor: pointer;
+}
+.btn-back:hover { border-color: var(--charcoal); }
+.btn-back[hidden] { display: none; }
+.clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Mobile : fenêtre plein écran, contenu au centre, pied fixe — aucune étape ne défile */
+@media (max-width: 600px) {
+  .modal-overlay { padding: 0; align-items: stretch; }
+  .modal {
+    max-width: none; height: 100vh; height: 100dvh; max-height: none;
+    display: flex; flex-direction: column; overflow: hidden; transform: translateY(24px);
+  }
+  .modal-image { height: 96px; flex: none; }
+  .modal.is-done .modal-image, .modal:has(.wizard) .modal-image { display: none; }
+  .modal-close { top: 0.6rem; right: 0.6rem; }
+  .modal-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 1rem 1.15rem 0; overflow-y: auto; }
+  .modal:has(.wizard) .modal-body { overflow: hidden; }
+  .modal-eyebrow { margin-bottom: 0.2rem; padding-right: 3rem; }
+  .modal-title { font-size: 1.55rem; line-height: 1.15; margin-bottom: 0.8rem; padding-right: 2.5rem; }
+  .modal-content, .modal-content > div { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .wizard { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .wizard-progress { margin-bottom: 0.9rem; }
+  .wizard-steps { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 0.5rem; }
+  .wizard .field-row { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  .wizard .field { margin-bottom: 0.85rem; }
+  .wizard .field input, .wizard .field select, .wizard .field textarea { font-size: 16px; padding: 0.7rem 0.75rem; }
+  .wizard-foot {
+    flex: none; margin: 0 -1.15rem; padding: 0.75rem 1.15rem calc(0.75rem + env(safe-area-inset-bottom));
+    background: var(--ivory); border-top: 1px solid rgba(26, 26, 24, 0.08);
+  }
+  .wizard-foot .form-summary { margin: 0 0 0.6rem; padding: 0.55rem 0.8rem; font-size: 0.92rem; }
+  .wizard-foot .form-note { margin-top: 0.5rem; font-size: 0.72rem; line-height: 1.35; }
+  .slot-grid { grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+  .slot-btn { min-height: 42px; font-size: 0.88rem; }
+  .confirmation { padding-bottom: calc(1.2rem + env(safe-area-inset-bottom)); }
+}
+
+/* Galerie de la chambre (photos gérées depuis l'admin) */
+.room-gallery { display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 0 1.4rem; padding-bottom: 0.3rem; }
+.room-gallery img { flex: 0 0 78%; max-width: 320px; aspect-ratio: 4 / 3; object-fit: cover; scroll-snap-align: start; }
+
+/* ---------- Galeries des chambres ---------- */
+.room-image .rc, .modal-gallery .rc { position: absolute; inset: 0; }
+.modal-gallery { position: relative; aspect-ratio: 3 / 2; margin: 0 -3rem 1.6rem; max-width: none; background: var(--ivory-warm); }
+.rc-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.rc-track::-webkit-scrollbar { display: none; }
+.rc-slide { flex: 0 0 100%; height: 100%; padding: 0; border: 0; background: none; scroll-snap-align: start; cursor: zoom-in; }
+.rc-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rc-count { position: absolute; right: 0.8rem; bottom: 0.8rem; z-index: 2; background: rgba(26, 26, 24, 0.62); color: #fff; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.06em; padding: 0.25rem 0.6rem; border-radius: 999px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.rc-dots { position: absolute; left: 50%; bottom: 0.95rem; transform: translateX(-50%); z-index: 2; display: flex; gap: 5px; pointer-events: none; }
+.rc-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); transition: background 0.2s, transform 0.2s; }
+.rc-dots i.on { background: #fff; transform: scale(1.25); }
+.rc-nav { position: absolute; top: 50%; z-index: 2; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(250, 248, 243, 0.9); color: var(--charcoal); font-size: 1.5rem; line-height: 1; cursor: pointer; opacity: 0; transition: opacity 0.2s; }
+.rc-prev { left: 0.7rem; } .rc-next { right: 0.7rem; }
+.rc:hover .rc-nav, .rc-nav:focus-visible { opacity: 1; }
+@media (hover: none) { .rc-nav { display: none; } }
+.room-image .badge-featured, .room-image .badge-unavailable { z-index: 3; }
+.room-card:hover .rc-slide img { transform: none; }
+
+.lb { position: fixed; inset: 0; z-index: 3000; background: rgba(14, 14, 13, 0.97); color: #fff; display: grid; grid-template-rows: auto 1fr auto; opacity: 0; transition: opacity 0.2s; }
+.lb.open { opacity: 1; }
+body.lb-open { overflow: hidden; }
+.lb-top { display: flex; align-items: center; gap: 1rem; padding: calc(0.8rem + env(safe-area-inset-top, 0px)) 1rem 0.6rem; }
+.lb-title { flex: 1; min-width: 0; font-family: var(--font-display); font-size: 1.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-count { font-family: var(--font-sans); font-size: 0.8rem; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.lb-close { width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 2rem; cursor: pointer; }
+.lb-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-height: 0; }
+.lb-track::-webkit-scrollbar { display: none; }
+.lb-slide { flex: 0 0 100%; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; scroll-snap-align: center; padding: 0 0.5rem; touch-action: pan-x pinch-zoom; }
+.lb-slide img { max-width: 100%; max-height: calc(100% - 2.5rem); object-fit: contain; }
+.lb-slide figcaption { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); }
+.lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 1.8rem; cursor: pointer; }
+.lb-prev { left: 1rem; } .lb-next { right: 1rem; }
+@media (hover: none) { .lb-nav { display: none; } }
+.lb-thumbs { display: flex; gap: 0.5rem; justify-content: center; overflow-x: auto; padding: 0.7rem 1rem calc(0.9rem + env(safe-area-inset-bottom, 0px)); }
+.lb-thumbs button { flex: none; width: 64px; height: 44px; padding: 0; border: 2px solid transparent; background: none; opacity: 0.55; cursor: pointer; }
+.lb-thumbs button.on { border-color: var(--gold); opacity: 1; }
+.lb-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 600px) {
+  .modal-gallery { margin: 0 -1.15rem 1rem; }
+}

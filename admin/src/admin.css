@@ -261,3 +261,58 @@ legend { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; 
 .cal-free.idle { pointer-events: none; }
 .cal-grid.spa .cal-free:nth-child(2n) { border-right-color: transparent; }
 [hidden] { display: none !important; }
+
+/* ---------- Mobile : jamais de défilement horizontal ---------- */
+html, body { overflow-x: hidden; }
+.sheet { overflow-x: hidden; }
+.form input:not([type="checkbox"]), .form textarea, .form select { width: 100%; min-width: 0; max-width: 100%; }
+.form input[type="date"] { -webkit-appearance: none; appearance: none; display: block; }
+.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.facts strong { overflow-wrap: anywhere; }
+.rates li { grid-template-columns: minmax(0, 1fr) auto auto; }
+.card .row > * { min-width: 0; }
+.mail-box pre { overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Photos ---------- */
+.photos-box { display: grid; gap: 0.6rem; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.5rem; }
+.photo { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--ivory-warm); border: 2px solid transparent; }
+.photo.is-cover { border-color: var(--gold); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover-badge { position: absolute; top: 4px; left: 4px; background: var(--charcoal); color: var(--gold); font-size: 0.6rem; font-weight: 600; padding: 2px 6px; border-radius: 999px; }
+.photo-tools { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(26, 26, 24, 0.72); }
+.photo-tools button { color: #fff; min-height: 32px; font-size: 0.9rem; }
+.photo-tools button:disabled { opacity: 0.3; }
+.upload-btn { width: 100%; cursor: pointer; }
+.library summary { font-size: 0.82rem; }
+.library .thumb { position: relative; }
+.library .thumb span { position: absolute; inset: auto 4px 4px auto; background: var(--charcoal); color: var(--gold); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; }
+
+/* ---------- Clients : demandes, messages, liens ---------- */
+.btn.block { width: 100%; margin-bottom: 0.8rem; }
+.badge.inline { position: static; display: inline-block; }
+.st-done { background: var(--charcoal); color: var(--gold); }
+.actions.wrap { flex-wrap: wrap; }
+.actions.wrap .btn { flex: 1 1 calc(50% - 0.3rem); }
+.label-up { text-transform: uppercase; }
+.qr { display: block; width: min(260px, 70vw); margin: 1rem auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.linkbox { font-size: 0.72rem; word-break: break-all; background: #fff; border: 1px dashed var(--line); border-radius: 10px; padding: 0.5rem 0.7rem; color: var(--charcoal-mid); }
+.sheet.tall { min-height: 85dvh; display: flex; flex-direction: column; }
+.sheet .thread { flex: 1; min-height: 200px; max-height: 58dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.6rem 0; }
+.msg { max-width: 85%; padding: 0.55rem 0.8rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); align-self: flex-start; }
+.msg.staff { align-self: flex-end; background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
+.msg p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.92rem; }
+.msg time { display: block; font-size: 0.65rem; opacity: 0.6; margin-top: 0.15rem; }
+.composer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+.composer textarea { min-height: 46px; max-height: 120px; resize: none; padding: 0.7rem 0.9rem; border: 1px solid rgba(26, 26, 24, 0.2); border-radius: 22px; font-size: 16px; }
+.upload-btn { display: flex !important; flex-direction: row !important; align-items: center; justify-content: center; gap: 0.5rem; text-transform: none !important; letter-spacing: 0 !important; font-size: 0.9rem !important; color: var(--charcoal) !important; }
+.tabs a { font-size: 0.6rem; }
+.segment.small button { padding: 0 0.9rem; }
+.sheet .composer .btn { padding: 0 1rem; }
+.brand > div { flex: 1; min-width: 0; }
+.help { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; text-decoration: none; font-family: var(--font-display); font-size: 1.2rem; }
