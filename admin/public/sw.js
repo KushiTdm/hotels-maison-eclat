@@ -15,18 +15,18 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  const shell = req.mode === 'navigate' || url.pathname.startsWith('/assets/') || url.pathname.startsWith('/admin-icons/');
+  const shell = req.mode === 'navigate' || url.pathname.startsWith('/admin/assets/') || url.pathname.startsWith('/admin/icons/');
   if (!shell) return;
   e.respondWith((async () => {
     try {
       const res = await fetch(req);
-      if (res.ok) {
+      if (res.ok && !res.redirected && !(req.mode === 'navigate' && res.headers.get('Content-Security-Policy')?.includes('nonce-'))) {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy));
       }
       return res;
     } catch {
-      return (await caches.match(req)) || (await caches.match('/admin')) || Response.error();
+      return (await caches.match(req)) || (await caches.match('/admin/')) || Response.error();
     }
   })());
 });
@@ -39,9 +39,9 @@ self.addEventListener('push', e => {
       body: d.body || '',
       tag: d.tag || undefined,
       renotify: Boolean(d.tag),
-      icon: '/admin-icons/icon-192.png',
-      badge: '/admin-icons/icon-192.png',
-      data: { url: d.url || '/admin' },
+      icon: '/admin/icons/icon-192.png',
+      badge: '/admin/icons/icon-192.png',
+      data: { url: d.url || '/admin/' },
     });
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     wins.forEach(w => w.postMessage({ type: 'refresh' }));
@@ -50,7 +50,7 @@ self.addEventListener('push', e => {
 
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const target = new URL((e.notification.data && e.notification.data.url) || '/admin', self.location.origin).href;
+  const target = new URL((e.notification.data && e.notification.data.url) || '/admin/', self.location.origin).href;
   e.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const w of wins) {

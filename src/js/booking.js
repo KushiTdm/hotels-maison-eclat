@@ -10,6 +10,18 @@ const LOCALE = { fr: 'fr-FR', es: 'es-ES', en: 'en-GB' }[LANG];
 
 const T = {
   fr: {
+    desiredDate: 'Date souhaitée', participants: 'Participants', person: 'personne', persons2: 'personnes', details: 'Précisions', detailsPh: 'Vos envies, horaires préférés…',
+    sendRequest: 'Envoyer ma demande', expHead: 'Demande transmise à la conciergerie',
+    date: 'Date', covers: 'Couverts', cover: 'couvert', coversPl: 'couverts', service: 'Service', time: 'Heure', pairing: 'Accords mets-vins', noPairing: 'Sans accords', withPairing: 'Avec accords (6 verres)',
+    diet: 'Allergies & régimes', dietPh: "Végétarien, sans gluten… (prévenir 48 h à l'avance)", tastingMenu: 'Menu dégustation', perPerson: '/ pers.', bookTable: 'Réserver la table',
+    tableTitle: 'Réserver une table', tableHead: 'Demande de table envoyée', closedDays: 'Le restaurant est fermé le dimanche et le lundi.',
+    lunch: 'Déjeuner · 12h15–13h45', dinner: 'Dîner · 19h30–21h30', menu: 'Menu', tasting: 'Dégustation', tastingPairing: 'Dégustation + accords', estTotal: 'Total estimé', gastro: 'Gastronomie ★★',
+    treatment: 'Soin', spaTitle: 'Réserver un soin', chooseSlot: 'Choisissez un horaire', loadingSlots: 'Recherche des horaires libres…', noSlots: 'Aucun horaire libre ce jour-là : essayez une autre date.',
+    slotTaken: "Cet horaire vient d'être réservé. Choisissez-en un autre.", bookTreatment: 'Réserver le soin', spaHead: 'Soin réservé', arriveEarly: 'arrivée 15 min avant', forTwo: 'pour deux', price: 'Tarif',
+    spaNote: 'Réservation confirmée immédiatement si un horaire est libre. Annulation gratuite jusqu\'à 24 h avant.', notes: 'Notes', notesPh: 'Préférences, contre-indications…', duo: 'duo',
+    contactHead: 'Message envoyé', subject: 'Sujet', replyTo: 'Réponse à', backHome: "Retour à l'accueil", contactRequired: 'Merci de renseigner votre nom et votre message.',
+    cName: 'Nom complet', cEmail: 'Email', cPhone: 'Téléphone', cSubject: 'Type de demande', cMessage: 'Message', cMessagePh: 'Décrivez votre demande...', cSend: 'Envoyer le message',
+    cTopics: ['Réservation de chambre', 'Réservation restaurant', 'Réservation spa', 'Événement privé', 'Autre demande'],
     arrival: 'Arrivée', departure: 'Départ', guests: 'Voyageurs', guest: 'voyageur', guestPl: 'voyageurs', name: 'Nom complet', email: 'Email',
     phone: 'Téléphone (facultatif)', requests: 'Demandes particulières', requestsPh: "Heure d'arrivée, allergies, occasion spéciale…",
     chooseDates: 'Choisissez vos dates', night: 'nuit', nights: 'nuits', checking: 'Calcul du tarif…',
@@ -25,10 +37,22 @@ const T = {
     errors: {
       rate_limited: 'Trop de demandes depuis votre connexion. Réessayez dans une heure.',
       booking_arrival: "Date d'arrivée invalide.", booking_nights: 'Séjour de 1 à 30 nuits.', booking_guests: 'Nombre de voyageurs trop élevé.',
-      bad_email: 'Adresse email invalide.',
+      bad_email: 'Adresse email invalide.', slot_slot_taken: "Cet horaire vient d'être réservé. Choisissez-en un autre.", slot_day: 'Date trop lointaine.',
     },
   },
   es: {
+    desiredDate: 'Fecha deseada', participants: 'Participantes', person: 'persona', persons2: 'personas', details: 'Detalles', detailsPh: 'Sus deseos, horarios preferidos…',
+    sendRequest: 'Enviar mi solicitud', expHead: 'Solicitud enviada a la conserjería',
+    date: 'Fecha', covers: 'Comensales', cover: 'comensal', coversPl: 'comensales', service: 'Servicio', time: 'Hora', pairing: 'Maridaje', noPairing: 'Sin maridaje', withPairing: 'Con maridaje (6 copas)',
+    diet: 'Alergias y dietas', dietPh: 'Vegetariano, sin gluten… (avisar con 48 h de antelación)', tastingMenu: 'Menú degustación', perPerson: '/ pers.', bookTable: 'Reservar la mesa',
+    tableTitle: 'Reservar una mesa', tableHead: 'Solicitud de mesa enviada', closedDays: 'El restaurante cierra los domingos y lunes.',
+    lunch: 'Almuerzo · 12:15–13:45', dinner: 'Cena · 19:30–21:30', menu: 'Menú', tasting: 'Degustación', tastingPairing: 'Degustación + maridaje', estTotal: 'Total estimado', gastro: 'Gastronomía ★★',
+    treatment: 'Tratamiento', spaTitle: 'Reservar un tratamiento', chooseSlot: 'Elija un horario', loadingSlots: 'Buscando horarios libres…', noSlots: 'No hay horarios libres ese día: pruebe otra fecha.',
+    slotTaken: 'Este horario acaba de reservarse. Elija otro.', bookTreatment: 'Reservar el tratamiento', spaHead: 'Tratamiento reservado', arriveEarly: 'llegar 15 min antes', forTwo: 'para dos', price: 'Precio',
+    spaNote: 'Reserva confirmada al instante si el horario está libre. Cancelación gratuita hasta 24 h antes.', notes: 'Notas', notesPh: 'Preferencias, contraindicaciones…', duo: 'para dos',
+    contactHead: 'Mensaje enviado', subject: 'Asunto', replyTo: 'Respuesta a', backHome: 'Volver al inicio', contactRequired: 'Indique su nombre y su mensaje.',
+    cName: 'Nombre completo', cEmail: 'Correo electrónico', cPhone: 'Teléfono', cSubject: 'Tipo de solicitud', cMessage: 'Mensaje', cMessagePh: 'Describa su solicitud...', cSend: 'Enviar el mensaje',
+    cTopics: ['Reserva de habitación', 'Reserva en el restaurante', 'Reserva en el spa', 'Evento privado', 'Otra solicitud'],
     arrival: 'Llegada', departure: 'Salida', guests: 'Huéspedes', guest: 'huésped', guestPl: 'huéspedes', name: 'Nombre completo', email: 'Correo electrónico',
     phone: 'Teléfono (opcional)', requests: 'Peticiones especiales', requestsPh: 'Hora de llegada, alergias, ocasión especial…',
     chooseDates: 'Elija sus fechas', night: 'noche', nights: 'noches', checking: 'Calculando la tarifa…',
@@ -44,10 +68,22 @@ const T = {
     errors: {
       rate_limited: 'Demasiadas solicitudes desde su conexión. Inténtelo dentro de una hora.',
       booking_arrival: 'Fecha de llegada no válida.', booking_nights: 'Estancia de 1 a 30 noches.', booking_guests: 'Demasiados huéspedes para esta habitación.',
-      bad_email: 'Correo electrónico no válido.',
+      bad_email: 'Correo electrónico no válido.', slot_slot_taken: 'Este horario acaba de reservarse. Elija otro.', slot_day: 'Fecha demasiado lejana.',
     },
   },
   en: {
+    desiredDate: 'Preferred date', participants: 'Participants', person: 'person', persons2: 'people', details: 'Details', detailsPh: 'Your wishes, preferred times…',
+    sendRequest: 'Send my request', expHead: 'Request sent to the concierge',
+    date: 'Date', covers: 'Guests', cover: 'guest', coversPl: 'guests', service: 'Service', time: 'Time', pairing: 'Wine pairing', noPairing: 'No pairing', withPairing: 'With pairing (6 glasses)',
+    diet: 'Allergies & diets', dietPh: 'Vegetarian, gluten-free… (48 h notice)', tastingMenu: 'Tasting menu', perPerson: 'pp', bookTable: 'Book the table',
+    tableTitle: 'Book a table', tableHead: 'Table request sent', closedDays: 'The restaurant is closed on Sundays and Mondays.',
+    lunch: 'Lunch · 12:15–1:45 pm', dinner: 'Dinner · 7:30–9:30 pm', menu: 'Menu', tasting: 'Tasting', tastingPairing: 'Tasting + pairing', estTotal: 'Estimated total', gastro: 'Gastronomy ★★',
+    treatment: 'Treatment', spaTitle: 'Book a treatment', chooseSlot: 'Choose a time', loadingSlots: 'Looking for free times…', noSlots: 'No free times on that day: try another date.',
+    slotTaken: 'This time was just booked. Please choose another.', bookTreatment: 'Book the treatment', spaHead: 'Treatment booked', arriveEarly: 'arrive 15 min early', forTwo: 'for two', price: 'Price',
+    spaNote: 'Booking confirmed instantly when a time is free. Free cancellation up to 24 h before.', notes: 'Notes', notesPh: 'Preferences, contraindications…', duo: 'for two',
+    contactHead: 'Message sent', subject: 'Subject', replyTo: 'Reply to', backHome: 'Back to home', contactRequired: 'Please enter your name and message.',
+    cName: 'Full name', cEmail: 'Email', cPhone: 'Phone', cSubject: 'Type of request', cMessage: 'Message', cMessagePh: 'Describe your request...', cSend: 'Send message',
+    cTopics: ['Room booking', 'Restaurant booking', 'Spa booking', 'Private event', 'Other request'],
     arrival: 'Arrival', departure: 'Departure', guests: 'Guests', guest: 'guest', guestPl: 'guests', name: 'Full name', email: 'Email',
     phone: 'Phone (optional)', requests: 'Special requests', requestsPh: 'Arrival time, allergies, special occasion…',
     chooseDates: 'Choose your dates', night: 'night', nights: 'nights', checking: 'Checking the rate…',
@@ -63,7 +99,7 @@ const T = {
     errors: {
       rate_limited: 'Too many requests from your connection. Please try again in an hour.',
       booking_arrival: 'Invalid arrival date.', booking_nights: 'Stays of 1 to 30 nights.', booking_guests: 'Too many guests for this room.',
-      bad_email: 'Invalid email address.',
+      bad_email: 'Invalid email address.', slot_slot_taken: 'This time was just booked. Please choose another.', slot_day: 'Date too far ahead.',
     },
   },
 }[LANG];
@@ -325,18 +361,18 @@ function experienceBooking(exp) {
     fields: `
       <p class="modal-lead">${esc(exp.description)}</p>
       <div class="field-row">
-        ${input('date', 'Date souhaitée', `type="date" required min="${inDays(1)}" value="${inDays(7)}"`)}
-        ${select('participants', 'Participants', range(1, 8, 'personne'), 2)}
+        ${input('date', T.desiredDate, `type="date" required min="${inDays(1)}" value="${inDays(7)}"`)}
+        ${select('participants', T.participants, range(1, 8, T.person, T.persons2), 2)}
       </div>
-      ${contactFields()}
-      ${textarea('message', 'Précisions', 'maxlength="500" placeholder="Vos envies, horaires préférés…"')}`,
-    submitLabel: 'Envoyer ma demande',
+      ${contactFields(true)}
+      ${textarea('message', T.details, `maxlength="500" placeholder="${esc(T.detailsPh)}"`)}`,
+    submitLabel: T.sendRequest,
     confirm: async v => {
       const r = await sendLead('experience', v, { experience: exp.title, date: v.date, participants: v.participants, message: v.message });
       return {
         ref: r.reference,
-        heading: 'Demande transmise à la conciergerie',
-        lines: [[exp.title, exp.duration], ['Date souhaitée', fmtDate(v.date)], ['Participants', v.participants]],
+        heading: T.expHead,
+        lines: [[exp.title, exp.duration], [T.desiredDate, fmtDate(v.date)], [T.participants, v.participants]],
         note: T.demo,
       };
     },
@@ -347,9 +383,10 @@ function experienceBooking(exp) {
 /* ---------- Restaurant ---------- */
 
 const SERVICES = {
-  dejeuner: { label: 'Déjeuner · 12h15–13h45', times: ['12:15', '12:30', '13:00', '13:30'], menu: 145, wine: 95 },
-  diner: { label: 'Dîner · 19h30–21h30', times: ['19:30', '20:00', '20:30', '21:00', '21:30'], menu: 225, wine: 120 },
+  dejeuner: { label: T.lunch, times: ['12:15', '12:30', '13:00', '13:30'], menu: 145, wine: 95 },
+  diner: { label: T.dinner, times: ['19:30', '20:00', '20:30', '21:00', '21:30'], menu: 225, wine: 120 },
 };
+const fmtTime = hm => (LANG === 'fr' ? hm.replace(':', 'h') : hm);
 
 function tableBooking() {
   const total = v => {
@@ -359,23 +396,23 @@ function tableBooking() {
   const body = formView({
     fields: `
       <div class="field-row">
-        ${input('date', 'Date', `type="date" required min="${inDays(1)}" value="${inDays(10)}"`)}
-        ${select('couverts', 'Couverts', range(1, 8, 'couvert'), 2)}
+        ${input('date', T.date, `type="date" required min="${inDays(1)}" value="${inDays(10)}"`)}
+        ${select('couverts', T.covers, range(1, 8, T.cover, T.coversPl), 2)}
       </div>
       <div class="field-row">
-        ${select('service', 'Service', Object.entries(SERVICES).map(([k, s]) => [k, s.label]), 'diner')}
-        ${select('heure', 'Heure', SERVICES.diner.times.map(t => [t, t.replace(':', 'h')]), '20:00')}
+        ${select('service', T.service, Object.entries(SERVICES).map(([k, s]) => [k, s.label]), 'diner')}
+        ${select('heure', T.time, SERVICES.diner.times.map(t => [t, fmtTime(t)]), '20:00')}
       </div>
-      ${select('accords', 'Accords mets-vins', [['non', 'Sans accords'], ['oui', 'Avec accords (6 verres)']], 'non')}
-      ${contactFields()}
-      ${textarea('regime', 'Allergies & régimes', 'maxlength="500" placeholder="Végétarien, sans gluten… (prévenir 48 h à l\'avance)"')}`,
+      ${select('accords', T.pairing, [['non', T.noPairing], ['oui', T.withPairing]], 'non')}
+      ${contactFields(true)}
+      ${textarea('regime', T.diet, `maxlength="500" placeholder="${esc(T.dietPh)}"`)}`,
     summary: (v, el) => {
-      el.innerHTML = `<span>Menu dégustation ${SERVICES[v.service].menu} € / pers.</span><strong>${money(total(v))}</strong>`;
+      el.innerHTML = `<span>${T.tastingMenu} ${money(SERVICES[v.service].menu)} ${T.perPerson}</span><strong>${money(total(v))}</strong>`;
     },
-    submitLabel: 'Réserver la table',
+    submitLabel: T.bookTable,
     validate: v => {
       const day = new Date(`${v.date}T12:00:00`).getDay();
-      return day === 0 || day === 1 ? 'Le restaurant est fermé le dimanche et le lundi.' : '';
+      return day === 0 || day === 1 ? T.closedDays : '';
     },
     confirm: async v => {
       const r = await sendLead('restaurant', v, {
@@ -384,13 +421,13 @@ function tableBooking() {
       });
       return {
         ref: r.reference,
-        heading: 'Demande de table envoyée',
+        heading: T.tableHead,
         lines: [
           ['Restaurant Le Cap', fmtDate(v.date)],
-          ['Heure', v.heure.replace(':', 'h')],
-          ['Couverts', v.couverts],
-          ['Menu', v.accords === 'oui' ? 'Dégustation + accords' : 'Dégustation'],
-          ['Total estimé', money(total(v))],
+          [T.time, fmtTime(v.heure)],
+          [T.covers, v.couverts],
+          [T.menu, v.accords === 'oui' ? T.tastingPairing : T.tasting],
+          [T.estTotal, money(total(v))],
         ],
         note: T.demo,
       };
@@ -400,46 +437,87 @@ function tableBooking() {
   root.addEventListener('change', e => {
     if (e.target.name !== 'service') return;
     const hours = root.elements.heure;
-    hours.innerHTML = SERVICES[e.target.value].times.map(t => `<option value="${t}">${t.replace(':', 'h')}</option>`).join('');
+    hours.innerHTML = SERVICES[e.target.value].times.map(t => `<option value="${t}">${fmtTime(t)}</option>`).join('');
   });
-  openModal({ eyebrow: 'Gastronomie ★★', title: 'Réserver une table', image: '/images/hero-restaurant.webp', body });
+  openModal({ eyebrow: T.gastro, title: T.tableTitle, image: '/images/hero-restaurant.webp', body });
 }
 
-/* ---------- Spa ---------- */
+/* ---------- Spa : réservation d'un créneau ---------- */
 
 async function spaBooking(treatmentId) {
   const { spa } = await getHotelData();
-  const slots = Array.from({ length: 21 }, (_, i) => {
-    const m = 9 * 60 + i * 30;
-    return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-  });
   const find = id => spa.treatments.find(t => t.id === id) || spa.treatments[0];
+  let slotsKey = '';
+  let slotSeq = 0;
+  let formRef = null;
+
+  const loadSlots = async (form, v) => {
+    const box = form.querySelector('.slot-grid');
+    const key = `${v.soin}|${v.date}`;
+    if (!box || key === slotsKey) return;
+    slotsKey = key;
+    form.elements.heure.value = '';
+    box.innerHTML = `<p class="slot-msg">${T.loadingSlots}</p>`;
+    const seq = ++slotSeq;
+    try {
+      const r = await api(`slots?item=${encodeURIComponent(v.soin)}&date=${v.date}`);
+      if (seq !== slotSeq) return;
+      const free = r.slots.filter(x => x.free);
+      box.innerHTML = free.length
+        ? r.slots.map(x => `<button type="button" class="slot-btn" data-time="${x.time}" ${x.free ? '' : 'disabled aria-disabled="true"'}>${fmtTime(x.time)}</button>`).join('')
+        : `<p class="slot-msg">${T.noSlots}</p>`;
+    } catch (e) {
+      if (seq === slotSeq) box.innerHTML = `<p class="slot-msg">${esc(errorText(e))}</p>`;
+    }
+  };
+
   const body = formView({
     fields: `
-      ${select('soin', 'Soin', spa.treatments.map(t => [t.id, `${t.name} · ${t.duration} min`]), find(treatmentId).id)}
-      <div class="field-row">
-        ${input('date', 'Date', `type="date" required min="${inDays(1)}" value="${inDays(5)}"`)}
-        ${select('heure', 'Heure', slots.map(s => [s, s.replace(':', 'h')]), '15:00')}
-      </div>
-      ${contactFields()}
-      ${textarea('notes', 'Notes', 'maxlength="500" placeholder="Préférences, contre-indications…"')}`,
-    summary: (v, el) => {
+      ${select('soin', T.treatment, spa.treatments.map(t => [t.id, `${t.name} · ${t.duration} min${t.duo ? ` · ${T.duo}` : ''}`]), find(treatmentId).id)}
+      ${input('date', T.date, `type="date" required min="${inDays(0)}" max="${inDays(90)}" value="${inDays(1)}"`)}
+      <div class="field"><span class="label">${T.chooseSlot}</span><div class="slot-grid" role="group" aria-label="${esc(T.chooseSlot)}"></div></div>
+      <input type="hidden" name="heure" value="">
+      ${contactFields(true)}
+      ${textarea('notes', T.notes, `maxlength="500" placeholder="${esc(T.notesPh)}"`)}`,
+    summary: (v, el, form) => {
       const t = find(v.soin);
-      el.innerHTML = `<span>${esc(t.description.split('.')[0])}</span><strong>${money(t.price)}${t.duo ? ' / duo' : ''}</strong>`;
+      el.innerHTML = `<span>${v.heure ? `${fmtTime(v.heure)}&nbsp;· ` : ''}${t.duration}&nbsp;min</span><strong>${money(t.price)}${t.duo ? ` ${T.forTwo}` : ''}</strong>`;
+      loadSlots(form, v);
     },
-    submitLabel: 'Réserver le soin',
+    submitLabel: T.bookTreatment,
+    validate: v => (v.heure ? '' : T.chooseSlot),
     confirm: async v => {
       const t = find(v.soin);
-      const r = await sendLead('spa', v, { soin: t.name, date: v.date, heure: v.heure, message: v.notes, tarif: money(t.price) });
-      return {
-        ref: r.reference,
-        heading: 'Demande de soin envoyée',
-        lines: [[t.name, `${t.duration} min`], ['Date', fmtDate(v.date)], ['Heure', `${v.heure.replace(':', 'h')} (arriver 15 min avant)`], ['Tarif', `${money(t.price)}${t.duo ? ' pour deux' : ''}`]],
-        note: T.demo,
-      };
+      try {
+        const r = await api('bookings', {
+          method: 'POST',
+          body: { item: t.id, date: v.date, time: v.heure, notes: v.notes || undefined, ...customerOf(v) },
+        });
+        return {
+          ref: r.reference,
+          heading: T.spaHead,
+          lines: [[t.name, `${t.duration} min`], [T.date, fmtDate(v.date)], [T.time, `${fmtTime(v.heure)} (${T.arriveEarly})`], [T.price, `${money(r.total)}${t.duo ? ` ${T.forTwo}` : ''}`]],
+          note: `${T.spaNote} ${T.demo}`,
+        };
+      } catch (e) {
+        if (e.code === 'slot_slot_taken' && formRef) {
+          slotsKey = '';
+          setTimeout(() => loadSlots(formRef, Object.fromEntries(new FormData(formRef).entries())), 0);
+        }
+        throw e;
+      }
     },
   });
-  openModal({ eyebrow: 'Spa Lumière', title: 'Réserver un soin', image: '/images/spa-cabine.webp', body });
+  const form = body.querySelector('form');
+  formRef = form;
+  form.addEventListener('click', e => {
+    const b = e.target.closest('.slot-btn');
+    if (!b || b.disabled) return;
+    form.querySelectorAll('.slot-btn').forEach(x => x.classList.toggle('on', x === b));
+    form.elements.heure.value = b.dataset.time;
+    form.dispatchEvent(new Event('change'));
+  });
+  openModal({ eyebrow: 'Spa Lumière', title: T.spaTitle, image: '/images/spa-cabine.webp', body });
 }
 
 /* ---------- Pages d'information ---------- */
@@ -486,10 +564,25 @@ document.addEventListener('click', async e => {
 
 /* ---------- Formulaire de contact ---------- */
 
+function translateContactForm(form) {
+  if (LANG === 'fr') return;
+  const labels = form.querySelectorAll('label');
+  const texts = [T.cName, T.cEmail, T.cPhone, T.cSubject, T.cMessage];
+  labels.forEach((l, i) => { if (texts[i]) l.textContent = texts[i]; });
+  form.elements.message.placeholder = T.cMessagePh;
+  [...form.elements.sujet.options].forEach((o, i) => {
+    o.value = o.value || o.textContent; // la valeur reste en français pour l'hôtel
+    if (T.cTopics[i]) o.textContent = T.cTopics[i];
+  });
+  const btn = form.querySelector('[type="submit"]');
+  if (btn) btn.textContent = T.cSend;
+}
+
 function initContactForm() {
   const form = document.querySelector('[data-contact-form]');
   if (!form) return;
   form.insertAdjacentHTML('beforeend', honeypot);
+  translateContactForm(form);
 
   const topic = new URLSearchParams(location.search).get('sujet');
   const applyTopic = () => {
@@ -503,25 +596,26 @@ function initContactForm() {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const v = Object.fromEntries(new FormData(form).entries());
-    const message = !v.nom.trim() || !v.message.trim() ? 'Merci de renseigner votre nom et votre message.'
-      : !/^\S+@\S+\.\S+$/.test(v.email) ? 'Adresse email invalide.' : '';
+    const message = !v.nom.trim() || !v.message.trim() ? T.contactRequired
+      : !/^\S+@\S+\.\S+$/.test(v.email) ? T.badEmail : '';
     errorEl.hidden = !message;
     errorEl.textContent = message;
     if (message || submit?.disabled) return;
 
     if (submit) submit.disabled = true;
     try {
-      const r = await sendLead('contact', v, { sujet: v.sujet, message: v.message });
+      const r = await sendLead('contact', { ...v, tel: v.telephone }, { sujet: v.sujet, message: v.message });
+      const topicLabel = form.elements.sujet.selectedOptions[0]?.textContent || v.sujet;
       form.replaceWith(confirmationView({
         ref: r.reference,
-        heading: 'Message envoyé',
-        lines: [['Sujet', v.sujet], ['Réponse à', v.email]],
+        heading: T.contactHead,
+        lines: [[T.subject, topicLabel], [T.replyTo, v.email]],
         note: T.demo,
       }));
       const done = document.querySelector('.confirmation [data-close]');
       if (done) {
-        done.textContent = 'Retour à l\'accueil';
-        done.addEventListener('click', () => location.assign('/'));
+        done.textContent = T.backHome;
+        done.addEventListener('click', () => location.assign(LANG === 'fr' ? '/' : `/?lang=${LANG}`));
       }
     } catch (err) {
       errorEl.hidden = false;

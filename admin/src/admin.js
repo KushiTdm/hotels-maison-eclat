@@ -1,20 +1,25 @@
 // Espace d'administration (PWA) de la démo Maison Éclat.
-// Connexion par code temporaire -> jeton de session ; données via l'API portfolio.
+// Servie par le Worker uniquement après connexion : la session est un cookie
+// HttpOnly que ce code ne voit jamais. Toutes les données passent par /admin/api/*.
 import './admin.css';
-import { api, ApiError } from '../js/portfolio.js';
+
+class ApiError extends Error {
+  constructor(code, status) { super(code); this.code = code; this.status = status; }
+}
 
 /* ======================================================================
    Langue
    ====================================================================== */
 const DICT = {
   es: {
+    tab_rooms: 'Catálogo', seg_rooms: 'Habitaciones', seg_spa: 'Spa', treatment: 'Tratamiento', time: 'Hora', duration: 'Duración', cabin: 'Cabina', day: 'Día', spa_free: 'Libre', no_spa: 'No hay tratamientos este día.', st_confirmed_spa: 'Reservado', mail_spa_subject: 'Su tratamiento en {hotel} está reservado', mail_spa_body: 'Hola {name}:\n\nSu tratamiento «{item}» está reservado el {arrival} a las {time} ({duration} min).\nLe esperamos 15 minutos antes en el spa.\n\nHasta muy pronto,\n{hotel}', mail_spa_cancel_subject: 'Su tratamiento en {hotel} ha sido cancelado', mail_spa_cancel_body: 'Hola {name}:\n\nLamentamos informarle que su tratamiento «{item}» del {arrival} a las {time} ha sido cancelado.\nNo dude en reservar otro horario.\n\nAtentamente,\n{hotel}',
     login_title: 'Acceso de administración', login_lead: 'Introduzca el código de acceso que le hemos enviado.',
     code: 'Código de acceso', enter: 'Entrar', entering: 'Comprobando…',
     code_invalid: 'Código no válido o caducado.', code_exhausted: 'Este código ya se usó en el número máximo de dispositivos.',
     rate_limited: 'Demasiados intentos. Espere unos minutos.', network: 'Sin conexión con el servidor. Inténtelo de nuevo.',
     session: 'Su acceso ha caducado. Introduzca un nuevo código.',
     ios_install_first: 'En iPhone: instale primero la app (botón Compartir → «Añadir a pantalla de inicio») y escriba el código dentro de la app. Así recibirá las notificaciones.',
-    tab_requests: 'Solicitudes', tab_calendar: 'Calendario', tab_rooms: 'Habitaciones', tab_messages: 'Mensajes', tab_settings: 'Ajustes',
+    tab_requests: 'Solicitudes', tab_calendar: 'Calendario', tab_messages: 'Mensajes', tab_settings: 'Ajustes',
     demo_chip: 'Demo · los cambios se borran en 1 h', access_until: 'Acceso válido hasta',
     pending: 'Pendientes', upcoming: 'Próximas', history: 'Historial',
     st_pending: 'Pendiente', st_waitlist: 'Lista de espera', st_confirmed: 'Confirmada', st_declined: 'Rechazada', st_cancelled: 'Cancelada', st_blocked: 'Bloqueada',
@@ -46,13 +51,14 @@ const DICT = {
     mail_no_subject: 'Su solicitud en {hotel}', mail_no_body: 'Hola {name}:\n\nGracias por su interés. Lamentablemente no podemos aceptar su solicitud del {arrival} al {departure} para {item}.\nNo dude en proponernos otras fechas.\n\nAtentamente,\n{hotel}',
   },
   fr: {
+    tab_rooms: 'Catalogue', seg_rooms: 'Chambres', seg_spa: 'Spa', treatment: 'Soin', time: 'Heure', duration: 'Durée', cabin: 'Cabine', day: 'Jour', spa_free: 'Libre', no_spa: 'Aucun soin ce jour-là.', st_confirmed_spa: 'Réservé', mail_spa_subject: 'Votre soin à {hotel} est réservé', mail_spa_body: 'Bonjour {name},\n\nVotre soin « {item} » est réservé le {arrival} à {time} ({duration} min).\nNous vous attendons au spa 15 minutes avant.\n\nÀ très bientôt,\n{hotel}', mail_spa_cancel_subject: 'Votre soin à {hotel} est annulé', mail_spa_cancel_body: 'Bonjour {name},\n\nNous sommes au regret de vous informer que votre soin « {item} » du {arrival} à {time} est annulé.\nN\'hésitez pas à réserver un autre créneau.\n\nBien cordialement,\n{hotel}',
     login_title: 'Accès administration', login_lead: "Saisissez le code d'accès que nous vous avons envoyé.",
     code: "Code d'accès", enter: 'Entrer', entering: 'Vérification…',
     code_invalid: 'Code invalide ou expiré.', code_exhausted: "Ce code a déjà servi sur le nombre maximum d'appareils.",
     rate_limited: 'Trop de tentatives. Patientez quelques minutes.', network: 'Pas de connexion au serveur. Réessayez.',
     session: 'Votre accès a expiré. Saisissez un nouveau code.',
     ios_install_first: "Sur iPhone : installez d'abord l'app (bouton Partager → « Sur l'écran d'accueil ») puis saisissez le code dans l'app. C'est ce qui permet les notifications.",
-    tab_requests: 'Demandes', tab_calendar: 'Calendrier', tab_rooms: 'Chambres', tab_messages: 'Messages', tab_settings: 'Réglages',
+    tab_requests: 'Demandes', tab_calendar: 'Calendrier', tab_messages: 'Messages', tab_settings: 'Réglages',
     demo_chip: 'Démo · modifications effacées sous 1 h', access_until: "Accès valable jusqu'à",
     pending: 'En attente', upcoming: 'À venir', history: 'Historique',
     st_pending: 'En attente', st_waitlist: "Liste d'attente", st_confirmed: 'Confirmée', st_declined: 'Refusée', st_cancelled: 'Annulée', st_blocked: 'Bloquée',
@@ -84,13 +90,14 @@ const DICT = {
     mail_no_subject: 'Votre demande à {hotel}', mail_no_body: "Bonjour {name},\n\nMerci pour votre intérêt. Nous ne pouvons malheureusement pas accepter votre demande du {arrival} au {departure} pour {item}.\nN'hésitez pas à nous proposer d'autres dates.\n\nBien cordialement,\n{hotel}",
   },
   en: {
+    tab_rooms: 'Catalogue', seg_rooms: 'Rooms', seg_spa: 'Spa', treatment: 'Treatment', time: 'Time', duration: 'Duration', cabin: 'Room', day: 'Day', spa_free: 'Free', no_spa: 'No treatments on this day.', st_confirmed_spa: 'Booked', mail_spa_subject: 'Your treatment at {hotel} is booked', mail_spa_body: 'Dear {name},\n\nYour “{item}” treatment is booked on {arrival} at {time} ({duration} min).\nPlease arrive at the spa 15 minutes early.\n\nSee you soon,\n{hotel}', mail_spa_cancel_subject: 'Your treatment at {hotel} is cancelled', mail_spa_cancel_body: 'Dear {name},\n\nWe regret to inform you that your “{item}” treatment on {arrival} at {time} has been cancelled.\nFeel free to book another time.\n\nKind regards,\n{hotel}',
     login_title: 'Admin access', login_lead: 'Enter the access code we sent you.',
     code: 'Access code', enter: 'Sign in', entering: 'Checking…',
     code_invalid: 'Invalid or expired code.', code_exhausted: 'This code was already used on the maximum number of devices.',
     rate_limited: 'Too many attempts. Please wait a few minutes.', network: 'Cannot reach the server. Please try again.',
     session: 'Your access has expired. Enter a new code.',
     ios_install_first: 'On iPhone: install the app first (Share → “Add to Home Screen”), then enter the code inside the app. That is what enables notifications.',
-    tab_requests: 'Requests', tab_calendar: 'Calendar', tab_rooms: 'Rooms', tab_messages: 'Messages', tab_settings: 'Settings',
+    tab_requests: 'Requests', tab_calendar: 'Calendar', tab_messages: 'Messages', tab_settings: 'Settings',
     demo_chip: 'Demo · changes erased within 1 h', access_until: 'Access valid until',
     pending: 'Pending', upcoming: 'Upcoming', history: 'History',
     st_pending: 'Pending', st_waitlist: 'Waiting list', st_confirmed: 'Confirmed', st_declined: 'Declined', st_cancelled: 'Cancelled', st_blocked: 'Blocked',
@@ -156,31 +163,37 @@ const timeAgo = iso => {
 };
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-const ADMIN_PATH = location.pathname.endsWith('.html') ? location.pathname : '/admin';
+const ADMIN_PATH = '/admin/';
 
 /* ======================================================================
-   Session
+   Session (cookie HttpOnly géré par le Worker)
    ====================================================================== */
-let session = { token: store.get('me-admin-token'), expires: store.get('me-admin-exp') };
-if (session.expires && Date.parse(session.expires) < Date.now()) session = { token: null, expires: null };
+const session = { expires: null };
 
-function saveSession(token, expires) {
-  session = { token, expires };
-  store.set('me-admin-token', token);
-  store.set('me-admin-exp', expires);
-}
-
-async function call(path, opts = {}) {
+async function call(path, { method = 'GET', body, timeout = 15000 } = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout);
+  let res;
   try {
-    return await api(`admin/${path}`, { ...opts, token: session.token });
+    res = await fetch(`/admin/api/${path}`, {
+      method,
+      credentials: 'same-origin',
+      headers: { 'X-Admin': '1', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+      signal: ctrl.signal,
+    });
   } catch (e) {
-    if (e instanceof ApiError && e.status === 401) {
-      saveSession(null, null);
-      state.flash = t('session');
-      render();
-    }
-    throw e;
+    throw new ApiError(e.name === 'AbortError' ? 'timeout' : 'network', 0);
+  } finally {
+    clearTimeout(timer);
   }
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401) {
+    location.replace(`/admin/${location.hash}`);   // le Worker affichera la page de connexion
+    throw new ApiError('session', 401);
+  }
+  if (!res.ok) throw new ApiError(data.error || 'server', res.status);
+  return data;
 }
 
 /* ======================================================================
@@ -192,9 +205,14 @@ const state = {
   param: null,
   scope: 'requests',
   calFrom: isoToday(),
+  calMode: 'rooms',
+  spaDay: isoToday(),
+  catMode: 'room',
   flash: null,
 };
 const app = $('#app');
+let viewSeq = 0;
+const stale = seq => seq !== viewSeq;
 
 function parseHash() {
   const [, route = 'solicitudes', param = null] = (location.hash || '#/solicitudes').split('/');
@@ -240,12 +258,11 @@ function sheet(html, { onMount } = {}) {
 async function loadOverview() {
   try {
     state.overview = await call('overview');
-    if (state.overview.session_expires_at) store.set('me-admin-exp', state.overview.session_expires_at);
+    session.expires = state.overview.session_expires_at;
   } catch { /* géré par call() */ }
 }
 
 function render() {
-  if (!session.token) return renderLogin();
   parseHash();
   const ov = state.overview;
   const c = ov?.counts || {};
@@ -269,55 +286,6 @@ function render() {
     </nav>`;
   const view = $('#view');
   ({ solicitudes: viewRequests, calendario: viewCalendar, habitaciones: viewRooms, mensajes: viewMessages, ajustes: viewSettings })[state.route](view);
-}
-
-/* ======================================================================
-   Connexion
-   ====================================================================== */
-function renderLogin() {
-  const prefill = new URLSearchParams(location.search).get('code') || '';
-  app.innerHTML = `
-    <section class="login">
-      <div class="mono big">ME</div>
-      <h1>${esc(t('login_title'))}</h1>
-      <p class="muted">${esc(t('login_lead'))}</p>
-      ${isIOS && !isStandalone() ? `<p class="hint">${ICON.share} ${esc(t('ios_install_first'))}</p>` : ''}
-      ${state.flash ? `<p class="alert">${esc(state.flash)}</p>` : ''}
-      <form id="login" autocomplete="off">
-        <label for="code">${esc(t('code'))}</label>
-        <input id="code" name="code" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false"
-               maxlength="9" placeholder="XXXX-XXXX" value="${esc(prefill)}" required>
-        <p class="alert" id="login-err" hidden></p>
-        <button class="btn primary" type="submit">${esc(t('enter'))}</button>
-      </form>
-      <div class="lang-row">${langButtons()}</div>
-    </section>`;
-  state.flash = null;
-  bindLang(app);
-  const input = $('#code');
-  input.addEventListener('input', () => {
-    const raw = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-    input.value = raw.length > 4 ? `${raw.slice(0, 4)}-${raw.slice(4)}` : raw;
-  });
-  $('#login').addEventListener('submit', async e => {
-    e.preventDefault();
-    const btn = e.target.querySelector('button');
-    const err = $('#login-err');
-    btn.disabled = true;
-    btn.textContent = t('entering');
-    try {
-      const r = await api('admin/login', { method: 'POST', body: { code: input.value } });
-      saveSession(r.token, r.expires_at);
-      history.replaceState(null, '', `${ADMIN_PATH}#/solicitudes`);
-      await loadOverview();
-      render();
-    } catch (ex) {
-      err.hidden = false;
-      err.textContent = t(ex?.code) !== ex?.code ? t(ex.code) : t('network');
-      btn.disabled = false;
-      btn.textContent = t('enter');
-    }
-  });
 }
 
 function langButtons() {
@@ -344,6 +312,7 @@ function notifBanner() {
 }
 
 async function viewRequests(view) {
+  const seq = ++viewSeq;
   const scopes = [['requests', t('pending')], ['upcoming', t('upcoming')], ['history', t('history')]];
   view.innerHTML = `
     ${notifBanner()}
@@ -354,7 +323,9 @@ async function viewRequests(view) {
   let rows;
   try {
     rows = await call(`bookings?scope=${state.scope}`);
+    if (stale(seq)) return;
   } catch (e) {
+    if (stale(seq)) return;
     $('#list', view).innerHTML = `<p class="empty">${esc(errMsg(e))}</p>`;
     return;
   }
@@ -363,11 +334,14 @@ async function viewRequests(view) {
     list.innerHTML = `<p class="empty">${esc(t({ requests: 'empty_requests', upcoming: 'empty_upcoming', history: 'empty_history' }[state.scope]))}</p>`;
   } else {
     list.innerHTML = rows.map(b => {
-      const n = diffDays(b.arrival, b.departure);
+      const slot = b.kind === 'slot';
+      const n = slot ? 0 : diffDays(b.arrival, b.departure);
       return `
-      <button class="card booking" data-id="${b.id}">
-        <div class="row"><strong>${esc(pick(b.item_name))}</strong><span class="status st-${b.status}">${esc(t(`st_${b.status}`))}</span></div>
-        <div class="dates">${esc(fmtDay(b.arrival))} → ${esc(fmtDay(b.departure))} · ${esc(plural(n, t('night'), t('nights')))}</div>
+      <button class="card booking ${slot ? 'is-slot' : ''}" data-id="${b.id}">
+        <div class="row"><strong>${slot ? `<span class="tag">${esc(t('seg_spa'))}</span> ` : ''}${esc(pick(b.item_name))}</strong><span class="status st-${b.status}">${esc(t(`st_${b.status}`))}</span></div>
+        <div class="dates">${slot
+          ? `${esc(fmtDay(b.arrival))} · ${esc(b.start_time)}–${esc(b.end_time)}`
+          : `${esc(fmtDay(b.arrival))} → ${esc(fmtDay(b.departure))} · ${esc(plural(n, t('night'), t('nights')))}`}</div>
         <div class="row muted"><span>${esc(b.customer?.name)} · ${esc(plural(b.guests || 1, t('guest'), t('guests')))}${b.unit_label ? ` · ${esc(b.unit_label)}` : ''}</span><span class="amount">${esc(money(b.total, b.currency))}</span></div>
         ${state.scope === 'requests' ? `<div class="muted tiny">${esc(t('received'))} ${esc(timeAgo(b.created_at))}</div>` : ''}
       </button>`;
@@ -386,6 +360,11 @@ async function viewRequests(view) {
   }
 }
 
+function minutesBetween(a, b) {
+  const [h1, m1] = a.split(':').map(Number), [h2, m2] = b.split(':').map(Number);
+  return h2 * 60 + m2 - (h1 * 60 + m1);
+}
+
 function mailFor(b, kind) {
   const ov = state.overview;
   const l = DICT[b.locale] ? b.locale : 'es';
@@ -397,6 +376,7 @@ function mailFor(b, kind) {
     arrival: fmtDay(b.arrival, loc, { day: 'numeric', month: 'long' }), departure: fmtDay(b.departure, loc, { day: 'numeric', month: 'long' }),
     nights: plural(n, D.night, D.nights), guests: plural(b.guests || 1, D.guest, D.guests), total: money(b.total, b.currency, loc),
     checkin: '15:00', checkout: '12:00',
+    time: b.start_time || '', duration: b.start_time ? minutesBetween(b.start_time, b.end_time) : '',
   };
   const fill = s => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
   return { subject: fill(D[`mail_${kind}_subject`]), body: fill(D[`mail_${kind}_body`]), to: b.customer?.email };
@@ -408,7 +388,45 @@ function mailPreview(m) {
     <div class="mail-box"><div class="muted tiny">À / To : ${esc(m.to)}</div><strong>${esc(m.subject)}</strong><pre>${esc(m.body)}</pre></div></details>`;
 }
 
+function slotSheet(b, onChange) {
+  const dur = minutesBetween(b.start_time, b.end_time);
+  sheet(`
+    <p class="eyebrow">${esc(t('ref'))} ${esc(b.reference)} · ${esc(t('seg_spa'))}</p>
+    <h2>${esc(pick(b.item_name))}</h2>
+    <span class="status st-${b.status}">${esc(t(`st_${b.status}`))}</span>
+    <div class="facts">
+      <div><small>${esc(t('day'))}</small><strong>${esc(fmtDay(b.arrival))}</strong></div>
+      <div><small>${esc(t('time'))}</small><strong>${esc(b.start_time)}</strong></div>
+      <div><small>${esc(t('duration'))}</small><strong>${dur} min</strong></div>
+      <div><small>${esc(t('cabin'))}</small><strong>${esc(b.unit_label || '—')}</strong></div>
+    </div>
+    <h3>${esc(t('customer'))}</h3>
+    <p><strong>${esc(b.customer?.name)}</strong><br>
+      <a href="mailto:${esc(b.customer?.email)}">${esc(b.customer?.email)}</a>${b.customer?.phone ? `<br><a href="tel:${esc(b.customer.phone)}">${esc(b.customer.phone)}</a>` : ''}</p>
+    ${b.notes ? `<h3>${esc(t('notes'))}</h3><p class="note">${esc(b.notes)}</p>` : ''}
+    <div class="total-row"><span>${esc(t('total'))}</span><strong>${esc(money(b.total, b.currency))}</strong></div>
+    ${b.status === 'confirmed' ? mailPreview(mailFor(b, 'spa')) : ''}
+    <div class="actions">
+      ${b.status === 'confirmed' ? `<button class="btn ghost danger" data-act="cancel">${esc(t('cancel_booking'))}</button>` : ''}
+      <button class="btn primary" data-dismiss>${esc(t('close'))}</button>
+    </div>`, {
+    onMount(el, close) {
+      el.querySelector('[data-act="cancel"]')?.addEventListener('click', async e => {
+        e.currentTarget.disabled = true;
+        try {
+          await call(`bookings/${b.id}/decision`, { method: 'POST', body: { action: 'cancel' } });
+          close();
+          sheet(`<div class="done">${ICON.check}<h2>${esc(t('done_cancel'))}</h2></div>${mailPreview(mailFor(b, 'spa_cancel')).replace('<details', '<details open')}
+                 <div class="actions"><button class="btn primary" data-dismiss>${esc(t('close'))}</button></div>`);
+          onChange?.();
+        } catch (ex) { toast(errMsg(ex), 'err'); e.currentTarget.disabled = false; }
+      });
+    },
+  });
+}
+
 function bookingSheet(b, onChange) {
+  if (b.kind === 'slot') return slotSheet(b, onChange);
   const n = diffDays(b.arrival, b.departure);
   const open = b.status === 'pending' || b.status === 'waitlist';
   const detail = (b.price_detail?.detail || []).map(d =>
@@ -460,10 +478,72 @@ function bookingSheet(b, onChange) {
 /* ======================================================================
    Calendrier
    ====================================================================== */
+function calSegment() {
+  return `<div class="segment">${[['rooms', t('seg_rooms')], ['spa', t('seg_spa')]].map(([m, l]) =>
+    `<button class="${state.calMode === m ? 'on' : ''}" data-cal="${m}">${esc(l)}</button>`).join('')}</div>`;
+}
+function bindCalSegment(view) {
+  view.querySelectorAll('[data-cal]').forEach(b => b.addEventListener('click', () => { state.calMode = b.dataset.cal; viewCalendar(view); }));
+}
+
+async function viewSpa(view) {
+  const seq = ++viewSeq;
+  const day = state.spaDay;
+  view.innerHTML = `
+    ${calSegment()}
+    <div class="cal-nav">
+      <button class="btn small ghost" data-move="-1" aria-label="${esc(t('prev'))}">‹</button>
+      <button class="btn small ghost" data-move="0">${esc(t('today'))}</button>
+      <strong>${esc(fmtDay(day, LOC(), { weekday: 'long', day: 'numeric', month: 'long' }))}</strong>
+      <button class="btn small ghost" data-move="1" aria-label="${esc(t('next'))}">›</button>
+    </div>
+    <div id="cal" class="cal"><div class="skeleton tall"></div></div>`;
+  bindCalSegment(view);
+  view.querySelectorAll('[data-move]').forEach(b => b.addEventListener('click', () => {
+    const m = Number(b.dataset.move);
+    state.spaDay = m === 0 ? isoToday() : addDays(state.spaDay, m);
+    viewSpa(view);
+  }));
+  let data;
+  try { data = await call(`agenda?date=${day}`); if (stale(seq)) return; } catch (e) { if (stale(seq)) return; $('#cal', view).innerHTML = `<p class="empty">${esc(errMsg(e))}</p>`; return; }
+  const toMin = hm => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
+  const open = toMin(data.open), close = toMin(data.close), step = data.step;
+  const cols = Math.ceil((close - open) / step);
+  const head = `<div class="cal-row cal-head"><div class="cal-label"></div><div class="cal-grid spa" style="--days:${cols}">${Array.from({ length: cols }, (_, i) => {
+    const m = open + i * step;
+    return `<div class="cal-day" style="grid-column:${i + 1}">${m % 60 === 0 ? `${m / 60}h` : ''}</div>`;
+  }).join('')}</div></div>`;
+  const rows = data.units.map(u => {
+    const cells = Array.from({ length: cols }, (_, i) => `<div class="cal-free idle" style="grid-column:${i + 1}"></div>`).join('');
+    const bks = data.bookings.filter(b => b.unit_id === u.id).map(b => {
+      const s = Math.max(0, Math.round((toMin(b.start_time) - open) / step));
+      const e = Math.min(cols, Math.round((toMin(b.end_time) - open) / step));
+      return `<button class="cal-bk confirmed" style="grid-column:${s + 1} / ${e + 1}" data-bk="${b.id}"><span>${esc(b.start_time)} · ${esc(b.name || '')}</span></button>`;
+    }).join('');
+    return `<div class="cal-row"><div class="cal-label">${esc(u.label.replace(/^Cabine\s+/, ''))}${u.capacity > 1 ? ' ×2' : ''}</div><div class="cal-grid spa" style="--days:${cols}">${cells}${bks}</div></div>`;
+  }).join('');
+  const cal = $('#cal', view);
+  cal.innerHTML = data.bookings.length || data.units.length
+    ? `<div class="cal-scroll">${head}${rows}</div>${data.bookings.length ? '' : `<p class="empty">${esc(t('no_spa'))}</p>`}`
+    : `<p class="empty">${esc(t('no_spa'))}</p>`;
+  cal.querySelectorAll('[data-bk]').forEach(btn => btn.addEventListener('click', () => {
+    const b = data.bookings.find(x => x.id === btn.dataset.bk);
+    const u = data.units.find(x => x.id === b.unit_id);
+    sheet(`<p class="eyebrow">${esc(t('ref'))} ${esc(b.reference)}</p><h2>${esc(pick(b.item_name))}</h2>
+      <p><strong>${esc(b.name || '')}</strong></p>
+      <p>${esc(fmtDay(day))} · ${esc(b.start_time)}–${esc(b.end_time)} · ${esc(u?.label || '')}</p>
+      <div class="total-row"><span>${esc(t('total'))}</span><strong>${esc(money(b.total || 0, state.overview?.tenant?.currency))}</strong></div>
+      <div class="actions"><button class="btn primary" data-dismiss>${esc(t('close'))}</button></div>`);
+  }));
+}
+
 async function viewCalendar(view) {
+  if (state.calMode === 'spa') return viewSpa(view);
+  const seq = ++viewSeq;
   const days = window.innerWidth >= 900 ? 21 : 14;
   const from = state.calFrom;
   view.innerHTML = `
+    ${calSegment()}
     <div class="cal-nav">
       <button class="btn small ghost" data-move="-7" aria-label="${esc(t('prev'))}">‹</button>
       <button class="btn small ghost" data-move="0">${esc(t('today'))}</button>
@@ -472,6 +552,7 @@ async function viewCalendar(view) {
     </div>
     <div class="legend"><span class="lg lg-c"></span>${esc(t('legend_confirmed'))}<span class="lg lg-b"></span>${esc(t('legend_blocked'))}<span class="lg lg-f"></span>${esc(t('legend_free'))}</div>
     <div id="cal" class="cal"><div class="skeleton tall"></div></div>`;
+  bindCalSegment(view);
   view.querySelectorAll('[data-move]').forEach(b => b.addEventListener('click', () => {
     const m = Number(b.dataset.move);
     state.calFrom = m === 0 ? isoToday() : addDays(state.calFrom, m);
@@ -480,7 +561,9 @@ async function viewCalendar(view) {
   let data;
   try {
     data = await call(`calendar?from=${from}&days=${days}`);
+    if (stale(seq)) return;
   } catch (e) {
+    if (stale(seq)) return;
     $('#cal', view).innerHTML = `<p class="empty">${esc(errMsg(e))}</p>`;
     return;
   }
@@ -559,10 +642,25 @@ function blockSheet(u, day, onDone) {
    Chambres
    ====================================================================== */
 async function viewRooms(view) {
-  view.innerHTML = `<div id="rooms" class="list"><div class="skeleton tall"></div></div>`;
+  const seq = ++viewSeq;
+  view.innerHTML = `<div class="segment">${[['room', t('seg_rooms')], ['service', t('seg_spa')]].map(([m, l]) =>
+      `<button class="${state.catMode === m ? 'on' : ''}" data-cat="${m}">${esc(l)}</button>`).join('')}</div>
+    <div id="rooms" class="list"><div class="skeleton tall"></div></div>`;
+  view.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { state.catMode = b.dataset.cat; viewRooms(view); }));
   let items;
-  try { items = await call('items'); } catch (e) { $('#rooms', view).innerHTML = `<p class="empty">${esc(errMsg(e))}</p>`; return; }
+  try { items = await call('items'); if (stale(seq)) return; } catch (e) { if (stale(seq)) return; $('#rooms', view).innerHTML = `<p class="empty">${esc(errMsg(e))}</p>`; return; }
+  items = items.filter(i => i.kind === state.catMode);
   const cur = state.overview?.tenant?.currency || 'EUR';
+  if (state.catMode === 'service') {
+    $('#rooms', view).innerHTML = items.map(i => `
+      <button class="card" data-id="${i.id}">
+        <div class="row"><strong>${esc(pick(i.name))}</strong><span class="amount">${esc(money(i.price, cur))}</span></div>
+        <div class="muted">${esc(pick(i.attributes?.group) || i.category || '')} · ${i.duration_min} min${i.capacity > 1 ? ' · duo' : ''}${i.active ? '' : ` · <span class="chip warn">${esc(t('active'))}: ✕</span>`}</div>
+      </button>`).join('');
+    view.querySelectorAll('[data-id]').forEach(el => el.addEventListener('click', () =>
+      roomSheet(items.find(i => i.id === el.dataset.id), () => viewRooms(view))));
+    return;
+  }
   $('#rooms', view).innerHTML = items.map(i => `
     <button class="card room" data-id="${i.id}">
       <img src="${esc(i.image)}" alt="" loading="lazy">
@@ -584,29 +682,30 @@ function roomSheet(item, onDone) {
   const draft = { name: { ...item.name }, description: { ...item.description }, image: item.image };
   const cur = ov?.tenant?.currency || 'EUR';
 
+  const service = item.kind === 'service';
   sheet(`
-    <p class="eyebrow">${esc(item.category || '')}</p>
+    <p class="eyebrow">${esc(pick(item.attributes?.group) || item.category || '')}${service ? ` · ${item.duration_min} min` : ''}</p>
     <h2>${esc(pick(item.name))}</h2>
     <form id="room-form" class="form">
-      <label>${esc(t('price_night'))} (${esc(cur)})<input type="number" name="price" min="0" step="1" inputmode="decimal" value="${item.price}" required></label>
+      <label>${esc(service ? t('price') : t('price_night'))} (${esc(cur)})<input type="number" name="price" min="0" step="1" inputmode="decimal" value="${item.price}" required></label>
       <div class="segment small" role="tablist">${locales.map(l => `<button type="button" data-el="${l}" class="${l === editLang ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>
       <label>${esc(t('name'))}<input name="name" maxlength="80" required></label>
       <label>${esc(t('description'))}<textarea name="description" rows="5" maxlength="1200" required></textarea></label>
-      <fieldset><legend>${esc(t('photo'))}</legend><div class="gallery">${gallery.map(src => `
+      <fieldset ${service ? 'hidden' : ''}><legend>${esc(t('photo'))}</legend><div class="gallery">${gallery.map(src => `
         <button type="button" class="thumb ${src === draft.image ? 'on' : ''}" data-img="${esc(src)}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join('')}</div></fieldset>
-      <label class="switch"><input type="checkbox" name="featured" ${item.featured ? 'checked' : ''}><span>${esc(t('featured'))}</span></label>
+      <label class="switch" ${service ? 'hidden' : ''}><input type="checkbox" name="featured" ${item.featured ? 'checked' : ''}><span>${esc(t('featured'))}</span></label>
       <label class="switch"><input type="checkbox" name="active" ${item.active ? 'checked' : ''}><span>${esc(t('active'))}</span></label>
-      <div class="actions"><a class="btn ghost" href="/chambres" target="_blank" rel="noopener">${esc(t('view_site'))}</a>
+      <div class="actions"><a class="btn ghost" href="${service ? '/spa' : '/chambres'}" target="_blank" rel="noopener">${esc(t('view_site'))}</a>
         <button class="btn primary" type="submit">${esc(t('save'))}</button></div>
     </form>
-    <h3>${esc(t('seasons'))}</h3>
+    <div ${service ? 'hidden' : ''}><h3>${esc(t('seasons'))}</h3>
     <ul class="rates">${item.rates.map(r => `<li><span>${esc(r.label || '—')}<br><small class="muted">${esc(fmtDay(r.from))} → ${esc(fmtDay(r.to))}</small></span>
       <strong>${esc(money(r.price, cur))}</strong><button class="btn small ghost danger" data-rate="${r.id}">${esc(t('delete'))}</button></li>`).join('') || '<li class="muted">—</li>'}</ul>
     <form id="rate-form" class="form compact">
       <div class="two"><label>${esc(t('from'))}<input type="date" name="from" required></label><label>${esc(t('to'))}<input type="date" name="to" required></label></div>
       <div class="two"><label>${esc(t('label'))}<input name="label" maxlength="60"></label><label>${esc(t('price'))}<input type="number" name="price" min="0" step="1" required></label></div>
       <div class="actions"><button class="btn ghost" type="submit">${esc(t('add_season'))}</button></div>
-    </form>`, {
+    </form></div>`, {
     onMount(el, close) {
       const f = el.querySelector('#room-form');
       const syncFields = () => { f.name.value = draft.name[editLang] || ''; f.description.value = draft.description[editLang] || ''; };
@@ -626,7 +725,8 @@ function roomSheet(item, onDone) {
         e.preventDefault();
         const btn = f.querySelector('[type="submit"]');
         btn.disabled = true; btn.textContent = t('saving');
-        const patch = { price: Number(f.price.value), featured: f.featured.checked, active: f.active.checked };
+        const patch = { price: Number(f.price.value), active: f.active.checked };
+        if (!service) patch.featured = f.featured.checked;
         const changed = obj => Object.fromEntries(locales.filter(l => obj.draft[l] && obj.draft[l] !== obj.orig[l]).map(l => [l, obj.draft[l]]));
         const name = changed({ draft: draft.name, orig: item.name });
         const description = changed({ draft: draft.description, orig: item.description });
@@ -664,9 +764,10 @@ function roomSheet(item, onDone) {
    Messages
    ====================================================================== */
 async function viewMessages(view) {
+  const seq = ++viewSeq;
   view.innerHTML = `<div id="leads" class="list"><div class="skeleton"></div></div>`;
   let rows;
-  try { rows = await call('leads'); } catch (e) { $('#leads', view).innerHTML = `<p class="empty">${esc(errMsg(e))}</p>`; return; }
+  try { rows = await call('leads'); if (stale(seq)) return; } catch (e) { if (stale(seq)) return; $('#leads', view).innerHTML = `<p class="empty">${esc(errMsg(e))}</p>`; return; }
   const list = $('#leads', view);
   if (!rows.length) { list.innerHTML = `<p class="empty">${esc(t('empty_messages'))}</p>`; return; }
   list.innerHTML = rows.map(l => `
@@ -714,6 +815,7 @@ async function viewMessages(view) {
    Réglages
    ====================================================================== */
 function viewSettings(view) {
+  ++viewSeq;
   const ps = pushState();
   const until = session.expires ? new Date(session.expires).toLocaleString(LOC(), { dateStyle: 'medium', timeStyle: 'short' }) : '—';
   view.innerHTML = `
@@ -744,11 +846,10 @@ function viewSettings(view) {
     try { const r = await call('push-test', { method: 'POST' }); toast(r.sent ? t('notif_test_sent') : t('error'), r.sent ? 'ok' : 'err'); } catch (e) { toast(errMsg(e), 'err'); }
   });
   view.querySelector('[data-logout]').addEventListener('click', async () => {
-    try { await call('logout', { method: 'POST' }); } catch { /* déjà expirée */ }
-    try { const reg = await navigator.serviceWorker?.getRegistration(); const sub = await reg?.pushManager.getSubscription(); await sub?.unsubscribe(); } catch { /* rien */ }
-    saveSession(null, null);
-    store.set('me-admin-push', null);
-    render();
+    try { const reg = await navigator.serviceWorker?.getRegistration('/admin/'); const sub = await reg?.pushManager.getSubscription(); await sub?.unsubscribe(); } catch { /* rien */ }
+    try { for (const k of await caches.keys()) await caches.delete(k); } catch { /* rien */ }
+    await fetch('/admin/logout', { method: 'POST', headers: { 'X-Admin': '1' }, credentials: 'same-origin' }).catch(() => {});
+    location.replace('/admin/');
   });
 }
 
@@ -762,7 +863,7 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferr
 function pushState() {
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return 'unsupported';
   if (Notification.permission === 'denied') return 'denied';
-  if (Notification.permission === 'granted' && store.get('me-admin-push') === session.token?.slice(0, 12)) return 'on';
+  if (Notification.permission === 'granted' && state.overview?.counts?.push_devices > 0) return 'on';
   return 'off';
 }
 
@@ -782,7 +883,7 @@ async function enablePush() {
     if (!sub) sub = await swReg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key) });
     const json = sub.toJSON();
     await call('push', { method: 'POST', body: { endpoint: json.endpoint, keys: json.keys, locale: lang } });
-    store.set('me-admin-push', session.token.slice(0, 12));
+    await loadOverview();
     toast(t('notif_on'));
     render();
   } catch (e) {
@@ -791,10 +892,10 @@ async function enablePush() {
 }
 
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/admin-sw.js', { scope: '/admin' }).then(r => { swReg = r; }).catch(() => {});
+  navigator.serviceWorker.register('/admin/sw.js', { scope: '/admin/' }).then(r => { swReg = r; }).catch(() => {});
   navigator.serviceWorker.addEventListener('message', e => {
     if (e.data?.type === 'refresh') loadOverview().then(render);
-    if (e.data?.type === 'navigate') { location.href = e.data.url.replace('/admin#', `${ADMIN_PATH}#`); }
+    if (e.data?.type === 'navigate') { location.href = e.data.url; }
   });
 }
 
@@ -816,18 +917,18 @@ const ICON = {
 /* ======================================================================
    Démarrage
    ====================================================================== */
-window.addEventListener('hashchange', () => { if (session.token) render(); });
+window.addEventListener('hashchange', () => render());
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && session.token) loadOverview().then(render);
+  if (document.visibilityState === 'visible' && !document.querySelector('.sheet-wrap')) loadOverview().then(render);
 });
 setInterval(async () => {
-  if (document.visibilityState !== 'visible' || !session.token || document.querySelector('.sheet-wrap')) return;
+  if (document.visibilityState !== 'visible' || document.querySelector('.sheet-wrap')) return;
   const before = JSON.stringify(state.overview?.counts);
   await loadOverview();
-  if (session.token && JSON.stringify(state.overview?.counts) !== before) render();
+  if (JSON.stringify(state.overview?.counts) !== before) render();
 }, 45000);
 
 (async () => {
-  if (session.token) await loadOverview();
+  await loadOverview();
   render();
 })();

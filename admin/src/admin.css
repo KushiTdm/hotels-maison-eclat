@@ -253,3 +253,11 @@ legend { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; 
 @media (prefers-reduced-motion: reduce) {
   *, .sheet, .sheet-wrap, .toast { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Spa ---------- */
+.tag { display: inline-block; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--ivory-warm); color: var(--gold-dark); padding: 0.05rem 0.4rem; border-radius: 4px; vertical-align: 2px; }
+.cal-grid.spa { grid-template-columns: repeat(var(--days), 40px); }
+.cal-grid.spa .cal-day { font-size: 0.68rem; align-items: flex-start; padding-left: 2px; }
+.cal-free.idle { pointer-events: none; }
+.cal-grid.spa .cal-free:nth-child(2n) { border-right-color: transparent; }
+[hidden] { display: none !important; }

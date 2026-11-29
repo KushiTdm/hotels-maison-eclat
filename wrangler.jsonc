@@ -1,8 +1,18 @@
 {
   "name": "maison-eclat",
   "compatibility_date": "2026-10-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Le Worker ne s'exécute que pour l'espace admin ; le site public reste servi
+    // directement par le CDN (aucun coût, aucune latence ajoutée).
+    "run_worker_first": ["/admin", "/admin/*", "/admin.html"]
+  },
+  "vars": {
+    "PORTFOLIO_API": "https://itrsqfuqzatqxhlorlzc.supabase.co/functions/v1/portfolio",
+    "PORTFOLIO_TENANT": "maison-eclat"
   }
+  // Secrets (wrangler secret put) : ADMIN_COOKIE_SECRET, PORTFOLIO_PROXY_KEY
 }

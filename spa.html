@@ -144,10 +144,13 @@
 
   <script type="module" src="/src/js/main.js"></script>
   <script type="module">
+    import { getHotelData, siteLang } from '/src/js/portfolio.js';
+    const lang = siteLang();
+    const L = { fr: ['Réserver', 'duo', 'fr-FR'], es: ['Reservar', 'para dos', 'es-ES'], en: ['Book', 'for two', 'en-GB'] }[lang];
     const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     async function renderTreatments() {
     try {
-      const { spa } = await (await fetch('/data.json')).json();
+      const { spa } = await getHotelData();
       const groups = [...new Set(spa.treatments.map(t => t.category))];
       document.getElementById('treatments').innerHTML = groups.map(cat => `
         <div class="treatment-group reveal">
@@ -155,8 +158,8 @@
           ${spa.treatments.filter(t => t.category === cat).map(t => `
             <div class="treatment">
               <div><h4>${esc(t.name)}</h4><p>${esc(t.description)}</p></div>
-              <div class="meta"><strong>${t.price.toLocaleString('fr-FR')} €</strong><span>${t.duration} min${t.duo ? ' · duo' : ''}</span></div>
-              <button type="button" class="btn-explore" data-book="spa:${t.id}">Réserver</button>
+              <div class="meta"><strong>${t.price.toLocaleString(L[2])} €</strong><span>${t.duration} min${t.duo ? ` · ${L[1]}` : ''}</span></div>
+              <button type="button" class="btn-explore" data-book="spa:${t.id}">${L[0]}</button>
             </div>`).join('')}
         </div>`).join('');
       document.querySelectorAll('#treatments .reveal').forEach(el => {

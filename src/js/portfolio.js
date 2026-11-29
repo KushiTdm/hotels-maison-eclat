@@ -84,6 +84,18 @@ export function getHotelData() {
             available: i.available,
           };
         });
+      const services = cat.items.filter(i => i.kind === 'service');
+      if (services.length && data.spa) {
+        data.spa.treatments = services.map(i => ({
+          id: i.slug,
+          category: i.attributes?.group || i.category,
+          name: i.name,
+          description: i.description,
+          duration: i.duration_min,
+          price: i.price,
+          duo: Boolean(i.attributes?.duo),
+        }));
+      }
       data.live = true;
     } catch {
       data.live = false; // API injoignable : contenu statique, réservations désactivées
