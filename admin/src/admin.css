@@ -100,6 +100,7 @@ h3 { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; colo
 .segment button { flex: 1; min-height: 38px; border-radius: 999px; font-size: 0.82rem; font-weight: 500; color: var(--stone); }
 .segment button.on { background: #fff; color: var(--charcoal); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
 .segment.small { margin: 0.6rem 0; width: fit-content; }
+.opt-tag { margin: 0 0 0.5rem; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--gold-dark); }
 .segment.small button { min-width: 52px; flex: none; }
 
 .status { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; }

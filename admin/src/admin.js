@@ -16,7 +16,7 @@ const DICT = {
     tab_rooms: 'Catálogo', seg_rooms: 'Habitaciones', seg_spa: 'Spa', treatment: 'Tratamiento', time: 'Hora', duration: 'Duración', cabin: 'Cabina', day: 'Día', spa_free: 'Libre', no_spa: 'No hay tratamientos este día.', st_confirmed_spa: 'Reservado', mail_spa_subject: 'Su tratamiento en {hotel} está reservado', mail_spa_body: 'Hola {name}:\n\nSu tratamiento «{item}» está reservado el {arrival} a las {time} ({duration} min).\nLe esperamos 15 minutos antes en el spa.\n\nHasta muy pronto,\n{hotel}', mail_spa_cancel_subject: 'Su tratamiento en {hotel} ha sido cancelado', mail_spa_cancel_body: 'Hola {name}:\n\nLamentamos informarle que su tratamiento «{item}» del {arrival} a las {time} ha sido cancelado.\nNo dude en reservar otro horario.\n\nAtentamente,\n{hotel}',
     order_saved: 'Pedido actualizado: el huésped está avisado.',
     manual: 'Manual de uso', manual_lead: 'Todas las funciones explicadas con capturas, en 4 idiomas.',
-    tab_guests: 'Huéspedes', tab_bookings: 'Reservas', web: 'Web', g_orders: 'Pedidos', g_chat: 'Chat', g_stays: 'Estancias', seg_extras: 'Servicios', seg_guide: 'Guía',
+    tab_guests: 'Huéspedes', tab_bookings: 'Reservas', web: 'Web', g_orders: 'Pedidos', g_chat: 'Chat', g_stays: 'Estancias', seg_extras: 'Servicios', seg_guide: 'Guía', opt_concierge: 'Opción Conserjería', concierge_access: 'Acceso conserjería',
     new_stay: 'Nueva estancia', from_booking: 'Desde una reserva', manual: 'Manual', guest_name: 'Nombre del huésped', guest_email: 'Correo (opcional)', guest_lang: 'Idioma del huésped', room_unit: 'Habitación',
     choose_booking: 'Elija una reserva confirmada', create_link: 'Crear el enlace', stay_link: 'Enlace de estancia', stay_link_lead: 'Envíelo al huésped o muéstrele el código QR. Solo funciona durante su estancia.',
     copy_link: 'Copiar el enlace', share: 'Compartir', whatsapp: 'Enviar por WhatsApp', link_copied: 'Enlace copiado.', preview_guest: 'Ver como huésped', renew_link: 'Nuevo enlace', revoke: 'Desactivar el acceso',
@@ -68,7 +68,7 @@ const DICT = {
     tab_rooms: 'Catalogue', seg_rooms: 'Chambres', seg_spa: 'Spa', treatment: 'Soin', time: 'Heure', duration: 'Durée', cabin: 'Cabine', day: 'Jour', spa_free: 'Libre', no_spa: 'Aucun soin ce jour-là.', st_confirmed_spa: 'Réservé', mail_spa_subject: 'Votre soin à {hotel} est réservé', mail_spa_body: 'Bonjour {name},\n\nVotre soin « {item} » est réservé le {arrival} à {time} ({duration} min).\nNous vous attendons au spa 15 minutes avant.\n\nÀ très bientôt,\n{hotel}', mail_spa_cancel_subject: 'Votre soin à {hotel} est annulé', mail_spa_cancel_body: 'Bonjour {name},\n\nNous sommes au regret de vous informer que votre soin « {item} » du {arrival} à {time} est annulé.\nN\'hésitez pas à réserver un autre créneau.\n\nBien cordialement,\n{hotel}',
     order_saved: 'Demande mise à jour : le client est prévenu.',
     manual: "Mode d'emploi", manual_lead: 'Toutes les fonctions expliquées avec captures, en 4 langues.',
-    tab_guests: 'Clients', tab_bookings: 'Réservations', web: 'Web', g_orders: 'Demandes', g_chat: 'Messages', g_stays: 'Séjours', seg_extras: 'Services', seg_guide: 'Guide',
+    tab_guests: 'Clients', tab_bookings: 'Réservations', web: 'Web', g_orders: 'Demandes', g_chat: 'Messages', g_stays: 'Séjours', seg_extras: 'Services', seg_guide: 'Guide', opt_concierge: 'Option Conciergerie', concierge_access: 'Accès conciergerie',
     new_stay: 'Nouveau séjour', from_booking: 'Depuis une réservation', manual: 'Manuel', guest_name: 'Nom du client', guest_email: 'E-mail (facultatif)', guest_lang: 'Langue du client', room_unit: 'Chambre',
     choose_booking: 'Choisissez une réservation confirmée', create_link: 'Créer le lien', stay_link: 'Lien de séjour', stay_link_lead: "Envoyez-le au client ou montrez-lui le QR code. Il ne fonctionne que pendant son séjour.",
     copy_link: 'Copier le lien', share: 'Partager', whatsapp: 'Envoyer par WhatsApp', link_copied: 'Lien copié.', preview_guest: 'Voir comme le client', renew_link: 'Nouveau lien', revoke: "Désactiver l'accès",
@@ -120,7 +120,7 @@ const DICT = {
     tab_rooms: 'Catalogue', seg_rooms: 'Rooms', seg_spa: 'Spa', treatment: 'Treatment', time: 'Time', duration: 'Duration', cabin: 'Room', day: 'Day', spa_free: 'Free', no_spa: 'No treatments on this day.', st_confirmed_spa: 'Booked', mail_spa_subject: 'Your treatment at {hotel} is booked', mail_spa_body: 'Dear {name},\n\nYour “{item}” treatment is booked on {arrival} at {time} ({duration} min).\nPlease arrive at the spa 15 minutes early.\n\nSee you soon,\n{hotel}', mail_spa_cancel_subject: 'Your treatment at {hotel} is cancelled', mail_spa_cancel_body: 'Dear {name},\n\nWe regret to inform you that your “{item}” treatment on {arrival} at {time} has been cancelled.\nFeel free to book another time.\n\nKind regards,\n{hotel}',
     order_saved: 'Request updated: the guest has been notified.',
     manual: 'User guide', manual_lead: 'Every feature explained with screenshots, in 4 languages.',
-    tab_guests: 'Guests', tab_bookings: 'Bookings', web: 'Web', g_orders: 'Requests', g_chat: 'Chat', g_stays: 'Stays', seg_extras: 'Services', seg_guide: 'Guide',
+    tab_guests: 'Guests', tab_bookings: 'Bookings', web: 'Web', g_orders: 'Requests', g_chat: 'Chat', g_stays: 'Stays', seg_extras: 'Services', seg_guide: 'Guide', opt_concierge: 'Concierge option', concierge_access: 'Concierge access',
     new_stay: 'New stay', from_booking: 'From a booking', manual: 'Manual', guest_name: 'Guest name', guest_email: 'Email (optional)', guest_lang: 'Guest language', room_unit: 'Room',
     choose_booking: 'Choose a confirmed booking', create_link: 'Create the link', stay_link: 'Stay link', stay_link_lead: 'Send it to the guest or show the QR code. It only works during the stay.',
     copy_link: 'Copy link', share: 'Share', whatsapp: 'Send via WhatsApp', link_copied: 'Link copied.', preview_guest: 'View as guest', renew_link: 'New link', revoke: 'Disable access',
@@ -195,6 +195,8 @@ const DICT = {
     g_stays: "Kỳ lưu trú",
     seg_extras: "Dịch vụ",
     seg_guide: "Cẩm nang",
+    opt_concierge: "Tùy chọn Lễ tân số",
+    concierge_access: "Quyền lễ tân số",
     new_stay: "Kỳ lưu trú mới",
     from_booking: "Từ một đặt phòng",
     manual: "Nhập tay",
@@ -535,6 +537,16 @@ function sheet(html, { onMount } = {}) {
   return close;
 }
 
+// Accès « conciergerie » (option vendue à part) : l'API refuse le reste, l'interface s'y adapte.
+const isConcierge = () => state.overview?.scope === 'concierge';
+const optTag = () => `<p class="opt-tag">✦ ${esc(t('opt_concierge'))}</p>`;
+function catSegments() {
+  const all = [['room', t('seg_rooms')], ['service', t('seg_spa')], ['extra', t('seg_extras')], ['guide', t('seg_guide')]];
+  if (isConcierge() && !['extra', 'guide'].includes(state.catMode)) state.catMode = 'extra';
+  return `${['extra', 'guide'].includes(state.catMode) ? optTag() : ''}<div class="segment">${(isConcierge() ? all.slice(2) : all).map(([m, l]) =>
+      `<button class="${state.catMode === m ? 'on' : ''}" data-cat="${m}">${esc(l)}</button>`).join('')}</div>`;
+}
+
 async function loadOverview() {
   try {
     state.overview = await call('overview');
@@ -547,18 +559,20 @@ function render() {
   const ov = state.overview;
   const c = ov?.counts || {};
   const badge = n => (n ? `<span class="badge">${n}</span>` : '');
+  const conc = isConcierge();
+  if (conc && ['solicitudes', 'calendario'].includes(state.route)) state.route = 'huespedes';
   const tabs = [
     ['solicitudes', t('tab_bookings'), ICON.inbox, badge((c.pending || 0) + (c.waitlist || 0) + (c.leads || 0))],
     ['calendario', t('tab_calendar'), ICON.calendar, ''],
     ['huespedes', t('tab_guests'), ICON.key, badge((c.guest_new || 0) + (c.guest_unread || 0))],
     ['habitaciones', t('tab_rooms'), ICON.bed, ''],
     ['ajustes', t('tab_settings'), ICON.gear, ''],
-  ];
+  ].filter(([r]) => !conc || !['solicitudes', 'calendario'].includes(r));
   const until = session.expires ? new Date(session.expires).toLocaleString(LOC(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
   app.innerHTML = `
     <header class="top">
       <div class="brand"><span class="mono">ME</span><div><strong>${esc(ov?.tenant?.name || 'Maison Éclat')}</strong>
-        <small>${ov?.tenant?.is_demo ? esc(t('demo_chip')) : ''}${until ? ` · ${esc(t('access_until'))} ${esc(until)}` : ''}</small></div>
+        <small>${ov?.tenant?.is_demo ? esc(t('demo_chip')) : ''}${conc ? ` · ${esc(t('concierge_access'))}` : ''}${until ? ` · ${esc(t('access_until'))} ${esc(until)}` : ''}</small></div>
         <a class="help" href="/admin/manual/${lang}" aria-label="${esc(t('manual'))}" title="${esc(t('manual'))}">?</a></div>
     </header>
     <main id="view" class="view"></main>
@@ -931,8 +945,7 @@ function blockSheet(u, day, onDone) {
 async function viewRooms(view) {
   const seq = ++viewSeq;
   if (state.catMode === 'guide') return viewGuide(view);
-  view.innerHTML = `<div class="segment">${[['room', t('seg_rooms')], ['service', t('seg_spa')], ['extra', t('seg_extras')], ['guide', t('seg_guide')]].map(([m, l]) =>
-      `<button class="${state.catMode === m ? 'on' : ''}" data-cat="${m}">${esc(l)}</button>`).join('')}</div>
+  view.innerHTML = `${catSegments()}
     <div id="rooms" class="list"><div class="skeleton tall"></div></div>`;
   view.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { state.catMode = b.dataset.cat; viewRooms(view); }));
   let items;
@@ -1197,7 +1210,7 @@ async function viewGuests(view) {
   const seq = ++viewSeq;
   const c = state.overview?.counts || {};
   const segs = [['orders', `${t('g_orders')}${c.guest_new ? ` (${c.guest_new})` : ''}`], ['chat', `${t('g_chat')}${c.guest_unread ? ` (${c.guest_unread})` : ''}`], ['stays', t('g_stays')]];
-  view.innerHTML = `
+  view.innerHTML = `${optTag()}
     <div class="segment">${segs.map(([s, l]) => `<button class="${state.gScope === s ? 'on' : ''}" data-g="${s}">${esc(l)}</button>`).join('')}</div>
     ${state.gScope === 'stays' ? `<button class="btn primary block" data-new-stay>${ICON.qr}<span>${esc(t('new_stay'))}</span></button>` : ''}
     <div id="glist" class="list"><div class="skeleton"></div><div class="skeleton"></div></div>`;
@@ -1427,8 +1440,7 @@ const catLabel = c => CAT_LABEL[lang]?.[c] || c;
 
 async function viewGuide(view) {
   const seq = ++viewSeq;
-  view.innerHTML = `<div class="segment">${[['room', t('seg_rooms')], ['service', t('seg_spa')], ['extra', t('seg_extras')], ['guide', t('seg_guide')]].map(([m, l]) =>
-      `<button class="${state.catMode === m ? 'on' : ''}" data-cat="${m}">${esc(l)}</button>`).join('')}</div>
+  view.innerHTML = `${catSegments()}
     <button class="btn primary block" data-add>${esc(t('guide_new'))}</button>
     <div id="guide" class="list"><div class="skeleton"></div></div>`;
   view.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { state.catMode = b.dataset.cat; viewRooms(view); }));
@@ -1626,7 +1638,8 @@ const ICON = {
 /* ======================================================================
    Démarrage
    ====================================================================== */
-window.addEventListener('hashchange', () => render());
+// Pas de rendu avant le premier « overview » : la portée de l'accès (complet / conciergerie) y est définie.
+window.addEventListener('hashchange', () => { if (state.overview) render(); });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && !document.querySelector('.sheet-wrap')) loadOverview().then(render);
 });
