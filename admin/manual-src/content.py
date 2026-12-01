@@ -1,6 +1,111 @@
 # Textes du mode d'emploi. [[Libellé]] = libellé d'interface (mis en valeur).
 # Les captures portent les mêmes noms dans chaque langue (img/<langue>/<nom>.webp).
 
+NOT = {
+'fr': {
+ 'toc': 'Notifications', 'eyebrow': '7 · Notifications', 'h2': 'Recevoir les notifications sur le téléphone',
+ 'intro': "Sur Android, deux réglages décident si une notification s’affiche : celui du navigateur (Brave ou Chrome) et celui du site lui-même. Si l’un des deux est coupé, [[Activer les notifications]] ne peut pas fonctionner et [[Réglages]] affiche « Notifications bloquées ». Chemin vérifié sur Android 16 avec Brave (captures en français).",
+ 'steps': [
+  (('Le message dans Réglages', 'Menu ⋮ › Commandes du site'), '1. Ouvrir les commandes du site',
+   ['L’app installée n’a pas de barre d’adresse : ouvrez la même adresse dans [[Brave]] (le navigateur).', 'Touchez le menu [[⋮]] en bas à droite.', 'Touchez [[Commandes du site]] (icône à curseurs).'],
+   ('tip', 'Avec Chrome', 'Touchez l’icône à gauche de l’adresse : elle ouvre le même panneau.')),
+  (('Le panneau du site', 'Autorisations'), '2. Ouvrir l’autorisation Notifications',
+   ['Le panneau indique « Autorisation refusée : Notifications ».', 'Touchez [[Autorisations]].', 'Touchez la ligne [[Notifications]] (« Bloquée automatiquement ») : Android ouvre le réglage de ce site.'], None),
+  (('Réglage du site : coupé', 'Réglage du site : activé'), '3. Autoriser le site dans Android',
+   ['Activez [[Afficher les notifications]].', 'Conseillé : activez aussi [[Notifications flottantes]] (bandeau en haut de l’écran) et [[Vibration]].', 'Revenez en arrière.'],
+   ('warn', 'Interrupteur grisé ou sans effet ?', 'Les notifications de Brave lui-même sont coupées : Paramètres Android › Applications › Brave › Notifications › [[Afficher les notifications]], puis refaites cette étape.')),
+  (('Notifications activées', 'La notification de test'), '4. Activer et tester',
+   ['Rouvrez l’app installée › [[Réglages]].', 'Touchez [[Activer les notifications]] : le message devient « Notifications activées sur cet appareil ».', 'Touchez [[Envoyer une notification de test]] : elle arrive en quelques secondes.'],
+   ('tip', 'À refaire ?', 'Une seule fois par téléphone. Après [[Se déconnecter]] ou avec un nouveau code, retouchez seulement [[Activer les notifications]].')),
+ ],
+ 'platforms': [
+  {'h3': 'Sur iPhone', 'items': ['Installez d’abord l’app : Safari › Partager › [[Sur l’écran d’accueil]] (iOS 16.4 ou plus récent).', 'Ouvrez l’app depuis son icône › [[Réglages]] › [[Activer les notifications]] › [[Autoriser]].', 'Si vous aviez refusé : Réglages de l’iPhone › Notifications › l’app de l’hôtel › [[Autoriser les notifications]].'],
+   'warn': ('Dans Safari', 'Un simple onglet Safari ne reçoit pas de notifications : seule l’app installée les reçoit.')},
+  {'h3': 'Toujours rien ?', 'items': ['Vérifiez le mode Ne pas déranger.', 'Économiseur de batterie : réglez Brave sur « Aucune restriction » (Paramètres › Applications › Brave › Économiseur de batterie).', 'Gardez Brave installé et à jour : c’est lui qui transporte les notifications, même app fermée.', 'Touchez [[Envoyer une notification de test]] ; si elle n’arrive pas, refaites les étapes 1 à 3.']},
+ ],
+ 'set_tip': ('Notifications bloquées ?', 'Suivez le chapitre [[Notifications]] de ce mode d’emploi : 4 étapes avec captures, Android et iPhone.'),
+},
+'es': {
+ 'toc': 'Notificaciones', 'eyebrow': '7 · Notificaciones', 'h2': 'Recibir las notificaciones en el teléfono',
+ 'intro': 'En Android, dos ajustes deciden si una notificación aparece: el del navegador (Brave o Chrome) y el del propio sitio. Si uno de los dos está desactivado, [[Activar notificaciones]] no puede funcionar y [[Ajustes]] muestra «Notificaciones bloqueadas». Recorrido comprobado en Android 16 con Brave (capturas en francés).',
+ 'steps': [
+  (('El mensaje en Ajustes', 'Menú ⋮ › controles del sitio'), '1. Abrir los controles del sitio',
+   ['La app instalada no tiene barra de dirección: abra la misma dirección en [[Brave]] (el navegador).', 'Toque el menú [[⋮]] abajo a la derecha.', 'Toque la entrada de controles del sitio (icono con deslizadores; «Commandes du site» en la captura).'],
+   ('tip', 'Con Chrome', 'Toque el icono a la izquierda de la dirección: abre el mismo panel.')),
+  (('El panel del sitio', 'Permisos'), '2. Abrir el permiso de notificaciones',
+   ['El panel indica que las notificaciones están rechazadas.', 'Toque [[Permisos]].', 'Toque la línea [[Notificaciones]] («Bloqueadas automáticamente»): Android abre el ajuste de este sitio.'], None),
+  (('Ajuste del sitio: desactivado', 'Ajuste del sitio: activado'), '3. Permitir el sitio en Android',
+   ['Active [[Mostrar notificaciones]].', 'Recomendado: active también las notificaciones emergentes (aviso arriba de la pantalla) y la [[Vibración]].', 'Vuelva atrás.'],
+   ('warn', '¿Interruptor gris o sin efecto?', 'Las notificaciones del propio Brave están desactivadas: Ajustes de Android › Aplicaciones › Brave › Notificaciones › [[Mostrar notificaciones]], y repita este paso.')),
+  (('Notificaciones activadas', 'La notificación de prueba'), '4. Activar y probar',
+   ['Vuelva a abrir la app instalada › [[Ajustes]].', 'Toque [[Activar notificaciones]]: el mensaje pasa a «Notificaciones activadas en este dispositivo».', 'Toque [[Enviar una notificación de prueba]]: llega en unos segundos.'],
+   ('tip', '¿Hay que repetirlo?', 'Una sola vez por teléfono. Tras [[Cerrar sesión]] o con un código nuevo, solo hay que tocar otra vez [[Activar notificaciones]].')),
+ ],
+ 'platforms': [
+  {'h3': 'En iPhone', 'items': ['Primero instale la app: Safari › Compartir › [[Añadir a pantalla de inicio]] (iOS 16.4 o posterior).', 'Abra la app desde su icono › [[Ajustes]] › [[Activar notificaciones]] › [[Permitir]].', 'Si lo rechazó: Ajustes del iPhone › Notificaciones › la app del hotel › [[Permitir notificaciones]].'],
+   'warn': ('En Safari', 'Una pestaña de Safari no recibe notificaciones: solo la app instalada las recibe.')},
+  {'h3': '¿Sigue sin llegar nada?', 'items': ['Compruebe el modo No molestar.', 'Ahorro de batería: ponga Brave en «Sin restricciones» (Ajustes › Aplicaciones › Brave › Ahorro de batería).', 'Mantenga Brave instalado y actualizado: es quien transporta las notificaciones, incluso con la app cerrada.', 'Toque [[Enviar una notificación de prueba]]; si no llega, repita los pasos 1 a 3.']},
+ ],
+ 'set_tip': ('¿Notificaciones bloqueadas?', 'Siga el capítulo [[Notificaciones]] de este manual: 4 pasos con capturas, Android e iPhone.'),
+},
+'en': {
+ 'toc': 'Notifications', 'eyebrow': '7 · Notifications', 'h2': 'Getting notifications on your phone',
+ 'intro': 'On Android, two settings decide whether a notification shows up: the browser’s (Brave or Chrome) and the site’s own. If either is off, [[Turn on notifications]] cannot work and [[Settings]] shows “Notifications are blocked”. Path checked on Android 16 with Brave (screenshots in French).',
+ 'steps': [
+  (('The message in Settings', 'Menu ⋮ › site controls'), '1. Open the site controls',
+   ['The installed app has no address bar: open the same address in [[Brave]] (the browser).', 'Tap the [[⋮]] menu at the bottom right.', 'Tap the site controls entry (sliders icon; “Commandes du site” in the screenshot).'],
+   ('tip', 'With Chrome', 'Tap the icon left of the address: it opens the same panel.')),
+  (('The site panel', 'Permissions'), '2. Open the Notifications permission',
+   ['The panel says notifications are denied.', 'Tap [[Permissions]].', 'Tap the [[Notifications]] row (“Automatically blocked”): Android opens this site’s setting.'], None),
+  (('Site setting: off', 'Site setting: on'), '3. Allow the site in Android',
+   ['Turn on [[Show notifications]].', 'Recommended: also turn on pop-up notifications (banner at the top of the screen) and [[Vibration]].', 'Go back.'],
+   ('warn', 'Switch greyed out or no effect?', 'Brave’s own notifications are off: Android Settings › Apps › Brave › Notifications › [[Show notifications]], then repeat this step.')),
+  (('Notifications on', 'The test notification'), '4. Turn on and test',
+   ['Reopen the installed app › [[Settings]].', 'Tap [[Turn on notifications]]: the message becomes “Notifications are on for this device”.', 'Tap [[Send a test notification]]: it arrives within seconds.'],
+   ('tip', 'Do it again?', 'Once per phone. After [[Sign out]] or with a new code, just tap [[Turn on notifications]] again.')),
+ ],
+ 'platforms': [
+  {'h3': 'On iPhone', 'items': ['First install the app: Safari › Share › [[Add to Home Screen]] (iOS 16.4 or later).', 'Open the app from its icon › [[Settings]] › [[Turn on notifications]] › [[Allow]].', 'If you declined: iPhone Settings › Notifications › the hotel app › [[Allow Notifications]].'],
+   'warn': ('In Safari', 'A plain Safari tab gets no notifications: only the installed app does.')},
+  {'h3': 'Still nothing?', 'items': ['Check Do Not Disturb.', 'Battery saver: set Brave to “No restrictions” (Settings › Apps › Brave › Battery saver).', 'Keep Brave installed and up to date: it carries the notifications, even when the app is closed.', 'Tap [[Send a test notification]]; if it does not arrive, repeat steps 1 to 3.']},
+ ],
+ 'set_tip': ('Notifications blocked?', 'Follow the [[Notifications]] chapter of this guide: 4 steps with screenshots, Android and iPhone.'),
+},
+'vi': {
+ 'toc': 'Thông báo', 'eyebrow': '7 · Thông báo', 'h2': 'Nhận thông báo trên điện thoại',
+ 'intro': 'Trên Android, có hai cài đặt quyết định thông báo có hiện hay không: của trình duyệt (Brave hoặc Chrome) và của chính trang web. Nếu một trong hai bị tắt, nút [[Bật thông báo]] không thể hoạt động và [[Cài đặt]] hiện «Thông báo đang bị chặn». Các bước đã kiểm tra trên Android 16 với Brave (ảnh chụp tiếng Pháp).',
+ 'steps': [
+  (('Thông báo trong Cài đặt', 'Menu ⋮ › điều khiển trang'), '1. Mở phần điều khiển của trang',
+   ['Ứng dụng đã cài không có thanh địa chỉ: hãy mở cùng địa chỉ trong [[Brave]] (trình duyệt).', 'Chạm menu [[⋮]] ở góc dưới bên phải.', 'Chạm mục điều khiển trang (biểu tượng thanh trượt; «Commandes du site» trong ảnh).'],
+   ('tip', 'Với Chrome', 'Chạm biểu tượng bên trái địa chỉ: nó mở cùng bảng này.')),
+  (('Bảng của trang', 'Quyền'), '2. Mở quyền Thông báo',
+   ['Bảng cho biết thông báo đang bị từ chối.', 'Chạm [[Quyền]].', 'Chạm dòng [[Thông báo]] («Tự động chặn»): Android mở cài đặt của trang này.'], None),
+  (('Cài đặt trang: tắt', 'Cài đặt trang: bật'), '3. Cho phép trang trong Android',
+   ['Bật [[Hiển thị thông báo]].', 'Nên bật thêm thông báo nổi (dải ở đầu màn hình) và [[Rung]].', 'Quay lại.'],
+   ('warn', 'Công tắc bị mờ hoặc không có tác dụng?', 'Thông báo của chính Brave đang tắt: Cài đặt Android › Ứng dụng › Brave › Thông báo › [[Hiển thị thông báo]], rồi làm lại bước này.')),
+  (('Đã bật thông báo', 'Thông báo thử'), '4. Bật và thử',
+   ['Mở lại ứng dụng đã cài › [[Cài đặt]].', 'Chạm [[Bật thông báo]]: dòng chữ chuyển thành «Đã bật thông báo trên thiết bị này».', 'Chạm [[Gửi thông báo thử]]: thông báo đến sau vài giây.'],
+   ('tip', 'Có cần làm lại?', 'Chỉ một lần cho mỗi điện thoại. Sau khi [[Đăng xuất]] hoặc với mã mới, chỉ cần chạm lại [[Bật thông báo]].')),
+ ],
+ 'platforms': [
+  {'h3': 'Trên iPhone', 'items': ['Cài ứng dụng trước: Safari › Chia sẻ › [[Thêm vào Màn hình chính]] (iOS 16.4 trở lên).', 'Mở ứng dụng từ biểu tượng › [[Cài đặt]] › [[Bật thông báo]] › [[Cho phép]].', 'Nếu đã từ chối: Cài đặt iPhone › Thông báo › ứng dụng của khách sạn › [[Cho phép thông báo]].'],
+   'warn': ('Trong Safari', 'Một tab Safari thông thường không nhận thông báo: chỉ ứng dụng đã cài mới nhận.')},
+  {'h3': 'Vẫn không nhận được?', 'items': ['Kiểm tra chế độ Không làm phiền.', 'Tiết kiệm pin: đặt Brave ở «Không hạn chế» (Cài đặt › Ứng dụng › Brave › Tiết kiệm pin).', 'Giữ Brave đã cài và cập nhật: Brave chuyển thông báo, kể cả khi ứng dụng đóng.', 'Chạm [[Gửi thông báo thử]]; nếu không đến, làm lại bước 1 đến 3.']},
+ ],
+ 'set_tip': ('Thông báo bị chặn?', 'Làm theo chương [[Thông báo]] của hướng dẫn này: 4 bước có ảnh chụp, Android và iPhone.'),
+},
+}
+SHOTS = [('n01-message', 'n02-menu'), ('n03-commandes', 'n04-autorisations'), ('n05-android-off', 'n06-android-on'), ('n07-activees', 'n08-recue')]
+
+def notif_section(lang):
+    N = NOT[lang]; steps = []
+    for (caps, h3, items, note), names in zip(N['steps'], SHOTS):
+        st = {'shots': list(zip(names, caps)), 'h3': h3, 'items': items}
+        if note: st[note[0]] = (note[1], note[2])
+        steps.append(st)
+    return {'id': 'notificaciones', 'eyebrow': N['eyebrow'], 'h2': N['h2'], 'intro': N['intro'], 'steps': steps, 'platforms': N['platforms']}
+
+
 def sections(t):
     """Assemble les chapitres à partir des textes d'une langue."""
     S = t['s']
@@ -27,6 +132,7 @@ def sections(t):
             {'shots': [('a21-guia', S['cat'][16]), ('a22-guia-edit', S['cat'][17])], 'h3': S['cat'][18], 'items': S['cat'][19], 'tip': S['cat'][20]}]},
         {'id': 'ajustes', 'eyebrow': S['set'][0], 'h2': S['set'][1], 'steps': [
             {'shots': [('a23-ajustes', S['set'][2]), ('a24-ajustes-2', S['set'][3])], 'h3': S['set'][4], 'items': S['set'][5], 'tip': S['set'][6]}]},
+        notif_section(t['code']),
         {'id': 'app-huesped', 'eyebrow': S['app'][0], 'h2': S['app'][1], 'intro': S['app'][2],
          'gallery': list(zip(['g01-inicio', 'g02-accesos', 'g03-servicios', 'g04-pedido', 'g05-spa', 'g06-guia', 'g07-recepcion', 'g08-estancia', 'g09-prolongar'], S['app'][3]))},
         {'id': 'preguntas', 'eyebrow': S['faq'][0], 'h2': S['faq'][1], 'faq': S['faq'][2]},
@@ -37,7 +143,7 @@ ES = {
  'title': 'Manual de uso', 'back': 'Volver al panel', 'language': 'Idioma', 'toc_label': 'Índice',
  'eyebrow': 'Panel del hotel', 'h1': 'Manual de uso',
  'lead': 'Todo lo necesario para gestionar el hotel desde el teléfono: reservas, calendario, peticiones de los huéspedes, mensajes, habitaciones, fotos y precios. Cada función se explica con la pantalla real y los pasos en orden.',
- 'toc': [('acceso', 'Acceso'), ('reservas', 'Reservas'), ('calendario', 'Calendario'), ('huespedes', 'Huéspedes'), ('catalogo', 'Catálogo'), ('ajustes', 'Ajustes'), ('app-huesped', 'App del huésped'), ('preguntas', 'Preguntas')],
+ 'toc': [('acceso', 'Acceso'), ('reservas', 'Reservas'), ('calendario', 'Calendario'), ('huespedes', 'Huéspedes'), ('catalogo', 'Catálogo'), ('ajustes', 'Ajustes'), ('notificaciones', NOT['es']['toc']), ('app-huesped', 'App del huésped'), ('preguntas', 'Preguntas')],
  'footer': 'Las capturas proceden de la demo Maison Éclat: hotel, huéspedes, precios y reservas son ficticios.',
  's': {
   'acc': ['1 · Primeros pasos', 'Entrar en el panel e instalarlo',
@@ -91,10 +197,10 @@ ES = {
           ('Consejo', 'Las direcciones de confianza (restaurante amigo, farmacia de guardia, médico que habla inglés) son lo que más valoran los huéspedes.')],
   'set': ['6 · Pestaña Ajustes', 'Notificaciones y datos de la estancia', 'Notificaciones y estancia', 'Idioma y sesión', 'Lo que se configura una vez',
           ['[[Activar notificaciones]]: cada reserva, pedido y mensaje llega al teléfono.', '[[Estancia de los huéspedes]]: Wi-Fi, horas de llegada y salida, horario de recepción, descuento por prolongación y enlace de opinión.', 'Pulse [[Guardar]]: la app de los huéspedes se actualiza al momento.', '[[Idioma]] cambia el idioma del panel; [[Cerrar sesión]] desconecta el teléfono.'],
-          ('¿Notificaciones bloqueadas?', 'En Android: toque el icono a la izquierda de la dirección › Permisos › Notificaciones › Permitir (o menú ⋮ › Configuración › Configuración de sitios › Notificaciones). En iPhone: Ajustes › Notificaciones › la app. Después recargue el panel.')],
-  'app': ['7 · Lo que ve el huésped', 'La app del huésped', 'Sin descarga ni contraseña: el huésped abre su enlace y puede añadir la app a su pantalla de inicio. Disponible en español, francés, inglés y vietnamita.',
+          NOT['es']['set_tip']],
+  'app': ['8 · Lo que ve el huésped', 'La app del huésped', 'Sin descarga ni contraseña: el huésped abre su enlace y puede añadir la app a su pantalla de inicio. Disponible en español, francés, inglés y vietnamita.',
           ['Inicio: habitación, salida y Wi-Fi', 'No molestar y accesos rápidos', 'Servicios con precios', 'Un pedido en 3 toques', 'Spa: solo horarios libres', 'Guía local y urgencias', 'Mensajes con recepción', 'Seguimiento de pedidos', 'Prolongar con descuento']],
-  'faq': ['8 · Preguntas frecuentes', 'Buenas prácticas', [
+  'faq': ['9 · Preguntas frecuentes', 'Buenas prácticas', [
           ('¿Hay que mirar el panel todo el día?', 'No. Con las notificaciones activadas, cada reserva, pedido o mensaje llega al teléfono; al tocarlo se abre la ficha correspondiente.'),
           ('¿Qué hacer si un huésped pierde su enlace?', 'Huéspedes › Estancias › su nombre › [[Nuevo enlace]], y envíelo de nuevo. El anterior deja de funcionar.'),
           ('¿Un cliente puede ver el panel?', 'No. Sin un código válido solo aparece la pantalla de acceso privado; la aplicación ni siquiera se descarga. Los códigos caducan y pueden revocarse.'),
@@ -107,7 +213,7 @@ FR = {
  'title': "Mode d'emploi", 'back': 'Retour au panneau', 'language': 'Langue', 'toc_label': 'Sommaire',
  'eyebrow': "Espace d'administration de l'hôtel", 'h1': "Mode d'emploi",
  'lead': "Tout ce qu'il faut pour gérer l'hôtel depuis le téléphone : réservations, calendrier, demandes des clients, messages, chambres, photos et prix. Chaque fonction est expliquée avec l'écran réel et les étapes dans l'ordre.",
- 'toc': [('acceso', 'Accès'), ('reservas', 'Réservations'), ('calendario', 'Calendrier'), ('huespedes', 'Clients'), ('catalogo', 'Catalogue'), ('ajustes', 'Réglages'), ('app-huesped', 'App client'), ('preguntas', 'Questions')],
+ 'toc': [('acceso', 'Accès'), ('reservas', 'Réservations'), ('calendario', 'Calendrier'), ('huespedes', 'Clients'), ('catalogo', 'Catalogue'), ('ajustes', 'Réglages'), ('notificaciones', NOT['fr']['toc']), ('app-huesped', 'App client'), ('preguntas', 'Questions')],
  'footer': 'Les captures viennent de la démo Maison Éclat : hôtel, clients, prix et réservations sont fictifs.',
  's': {
   'acc': ['1 · Premiers pas', "Se connecter et installer l'application",
@@ -161,10 +267,10 @@ FR = {
           ('Conseil', "Les adresses de confiance (restaurant ami, pharmacie de garde, médecin qui parle anglais) sont ce que les clients apprécient le plus.")],
   'set': ['6 · Onglet Réglages', 'Notifications et informations du séjour', 'Notifications et séjour', 'Langue et session', 'À régler une fois',
           ['[[Activer les notifications]] : chaque réservation, demande et message arrive sur le téléphone.', '[[Séjour des clients]] : Wi-Fi, heures d’arrivée et de départ, horaires de la réception, réduction de prolongation et lien d’avis.', "Touchez [[Enregistrer]] : l'app des clients est mise à jour immédiatement.", '[[Langue]] change la langue de l’espace ; [[Se déconnecter]] déconnecte le téléphone.'],
-          ('Notifications bloquées ?', "Sur Android : touchez l'icône à gauche de l'adresse › Autorisations › Notifications › Autoriser (ou menu ⋮ › Paramètres › Paramètres des sites › Notifications). Sur iPhone : Réglages › Notifications › l'app. Puis rechargez l'espace.")],
-  'app': ['7 · Ce que voit le client', "L'app du client", "Sans téléchargement ni mot de passe : le client ouvre son lien et peut ajouter l'app à son écran d'accueil. Disponible en espagnol, français, anglais et vietnamien.",
+          NOT['fr']['set_tip']],
+  'app': ['8 · Ce que voit le client', "L'app du client", "Sans téléchargement ni mot de passe : le client ouvre son lien et peut ajouter l'app à son écran d'accueil. Disponible en espagnol, français, anglais et vietnamien.",
           ['Accueil : chambre, départ et Wi-Fi', 'Ne pas déranger et accès rapides', 'Services avec prix', 'Une demande en 3 gestes', 'Spa : seulement les horaires libres', 'Guide local et urgences', 'Messages avec la réception', 'Suivi des demandes', 'Prolonger avec une réduction']],
-  'faq': ['8 · Questions fréquentes', 'Bonnes pratiques', [
+  'faq': ['9 · Questions fréquentes', 'Bonnes pratiques', [
           ("Faut-il surveiller l'espace toute la journée ?", "Non. Avec les notifications activées, chaque réservation, demande ou message arrive sur le téléphone ; en la touchant, la bonne fiche s'ouvre."),
           ('Un client a perdu son lien ?', 'Clients › Séjours › son nom › [[Nouveau lien]], puis renvoyez-le. L’ancien cesse de fonctionner.'),
           ("Un client peut-il voir l'espace d'administration ?", "Non. Sans code valide, seul l'écran d'accès privé s'affiche ; l'application n'est même pas téléchargée. Les codes expirent et peuvent être révoqués."),
@@ -177,7 +283,7 @@ EN = {
  'title': 'User guide', 'back': 'Back to the panel', 'language': 'Language', 'toc_label': 'Contents',
  'eyebrow': 'Hotel admin panel', 'h1': 'User guide',
  'lead': 'Everything you need to run the hotel from your phone: bookings, calendar, guest requests, messages, rooms, photos and prices. Each feature is explained with the real screen and the steps in order.',
- 'toc': [('acceso', 'Access'), ('reservas', 'Bookings'), ('calendario', 'Calendar'), ('huespedes', 'Guests'), ('catalogo', 'Catalogue'), ('ajustes', 'Settings'), ('app-huesped', 'Guest app'), ('preguntas', 'FAQ')],
+ 'toc': [('acceso', 'Access'), ('reservas', 'Bookings'), ('calendario', 'Calendar'), ('huespedes', 'Guests'), ('catalogo', 'Catalogue'), ('ajustes', 'Settings'), ('notificaciones', NOT['en']['toc']), ('app-huesped', 'Guest app'), ('preguntas', 'FAQ')],
  'footer': 'Screenshots come from the Maison Éclat demo: hotel, guests, prices and bookings are fictitious.',
  's': {
   'acc': ['1 · Getting started', 'Sign in and install the app',
@@ -231,10 +337,10 @@ EN = {
           ('Tip', 'Trusted addresses (a friend’s restaurant, the on-duty pharmacy, an English-speaking doctor) are what guests value most.')],
   'set': ['6 · Settings tab', 'Notifications and stay details', 'Notifications and stay', 'Language and session', 'Set up once',
           ['[[Turn on notifications]]: every booking, request and message reaches your phone.', '[[Guest stay]]: Wi-Fi, check-in and check-out times, reception hours, extension discount and review link.', "Tap [[Save]]: the guests' app updates instantly.", '[[Language]] changes the panel language; [[Sign out]] disconnects the phone.'],
-          ('Notifications blocked?', 'On Android: tap the icon left of the address › Permissions › Notifications › Allow (or menu ⋮ › Settings › Site settings › Notifications). On iPhone: Settings › Notifications › the app. Then reload the panel.')],
-  'app': ['7 · What the guest sees', 'The guest app', 'No download, no password: the guest opens their link and can add the app to their home screen. Available in Spanish, French, English and Vietnamese.',
+          NOT['en']['set_tip']],
+  'app': ['8 · What the guest sees', 'The guest app', 'No download, no password: the guest opens their link and can add the app to their home screen. Available in Spanish, French, English and Vietnamese.',
           ['Home: room, check-out and Wi-Fi', 'Do not disturb and quick access', 'Services with prices', 'A request in 3 taps', 'Spa: only free times', 'Local guide and emergency numbers', 'Messages with reception', 'Request tracking', 'Extend with a discount']],
-  'faq': ['8 · FAQ', 'Good practice', [
+  'faq': ['9 · FAQ', 'Good practice', [
           ('Do I need to watch the panel all day?', 'No. With notifications on, every booking, request or message reaches your phone; tapping it opens the right card.'),
           ('A guest lost their link?', 'Guests › Stays › their name › [[New link]], then send it again. The old one stops working.'),
           ('Can a guest see the admin panel?', 'No. Without a valid code only the private sign-in screen appears; the app is not even downloaded. Codes expire and can be revoked.'),
@@ -247,7 +353,7 @@ VI = {
  'title': 'Hướng dẫn sử dụng', 'back': 'Quay lại trang quản trị', 'language': 'Ngôn ngữ', 'toc_label': 'Mục lục',
  'eyebrow': 'Trang quản trị khách sạn', 'h1': 'Hướng dẫn sử dụng',
  'lead': 'Mọi thứ cần thiết để quản lý khách sạn ngay trên điện thoại: đặt phòng, lịch, yêu cầu của khách, tin nhắn, phòng, ảnh và giá. Mỗi chức năng được giải thích bằng màn hình thật và các bước theo thứ tự.',
- 'toc': [('acceso', 'Truy cập'), ('reservas', 'Đặt phòng'), ('calendario', 'Lịch'), ('huespedes', 'Khách lưu trú'), ('catalogo', 'Danh mục'), ('ajustes', 'Cài đặt'), ('app-huesped', 'Ứng dụng của khách'), ('preguntas', 'Câu hỏi')],
+ 'toc': [('acceso', 'Truy cập'), ('reservas', 'Đặt phòng'), ('calendario', 'Lịch'), ('huespedes', 'Khách lưu trú'), ('catalogo', 'Danh mục'), ('ajustes', 'Cài đặt'), ('notificaciones', NOT['vi']['toc']), ('app-huesped', 'Ứng dụng của khách'), ('preguntas', 'Câu hỏi')],
  'footer': 'Ảnh chụp màn hình lấy từ bản demo Maison Éclat: khách sạn, khách, giá và đặt phòng đều là giả lập.',
  's': {
   'acc': ['1 · Bắt đầu', 'Đăng nhập và cài ứng dụng',
@@ -301,10 +407,10 @@ VI = {
           ('Lời khuyên', 'Những địa chỉ tin cậy (nhà hàng quen, nhà thuốc trực, bác sĩ nói tiếng Anh) là điều khách đánh giá cao nhất.')],
   'set': ['6 · Thẻ Cài đặt', 'Thông báo và thông tin lưu trú', 'Thông báo và lưu trú', 'Ngôn ngữ và phiên', 'Cài đặt một lần',
           ['[[Bật thông báo]]: mỗi đặt phòng, yêu cầu và tin nhắn đều đến điện thoại.', '[[Thông tin lưu trú của khách]]: Wi-Fi, giờ nhận và trả phòng, giờ lễ tân, mức giảm khi gia hạn và đường dẫn đánh giá.', 'Chạm [[Lưu]]: ứng dụng của khách được cập nhật ngay.', '[[Ngôn ngữ]] đổi ngôn ngữ trang quản trị; [[Đăng xuất]] ngắt kết nối điện thoại.'],
-          ('Thông báo bị chặn?', 'Trên Android: chạm biểu tượng bên trái địa chỉ › Quyền › Thông báo › Cho phép (hoặc menu ⋮ › Cài đặt › Cài đặt trang web › Thông báo). Trên iPhone: Cài đặt › Thông báo › ứng dụng. Sau đó tải lại trang quản trị.')],
-  'app': ['7 · Khách nhìn thấy gì', 'Ứng dụng của khách', 'Không cần tải về, không cần mật khẩu: khách mở đường dẫn và có thể thêm ứng dụng vào màn hình chính. Có tiếng Tây Ban Nha, Pháp, Anh và Việt.',
+          NOT['vi']['set_tip']],
+  'app': ['8 · Khách nhìn thấy gì', 'Ứng dụng của khách', 'Không cần tải về, không cần mật khẩu: khách mở đường dẫn và có thể thêm ứng dụng vào màn hình chính. Có tiếng Tây Ban Nha, Pháp, Anh và Việt.',
           ['Trang chính: phòng, giờ trả phòng và Wi-Fi', 'Không làm phiền và truy cập nhanh', 'Dịch vụ có giá', 'Gửi yêu cầu trong 3 lần chạm', 'Spa: chỉ hiện giờ trống', 'Cẩm nang và số khẩn cấp', 'Nhắn tin với lễ tân', 'Theo dõi yêu cầu', 'Gia hạn có ưu đãi']],
-  'faq': ['8 · Câu hỏi thường gặp', 'Kinh nghiệm sử dụng', [
+  'faq': ['9 · Câu hỏi thường gặp', 'Kinh nghiệm sử dụng', [
           ('Có cần theo dõi trang quản trị cả ngày không?', 'Không. Khi đã bật thông báo, mỗi đặt phòng, yêu cầu hay tin nhắn đều đến điện thoại; chạm vào sẽ mở đúng thẻ.'),
           ('Khách làm mất đường dẫn?', 'Khách lưu trú › Kỳ lưu trú › tên khách › [[Đường dẫn mới]], rồi gửi lại. Đường dẫn cũ ngừng hoạt động.'),
           ('Khách có xem được trang quản trị không?', 'Không. Không có mã hợp lệ thì chỉ thấy màn hình truy cập riêng; ứng dụng thậm chí không được tải về. Mã có thời hạn và có thể thu hồi.'),
@@ -313,7 +419,10 @@ VI = {
  },
 }
 
+
+
 TEXT = {}
 for code, t in (('es', ES), ('fr', FR), ('en', EN), ('vi', VI)):
+    t['code'] = code
     t['sections'] = sections(t)
     TEXT[code] = t

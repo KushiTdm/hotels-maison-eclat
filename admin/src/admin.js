@@ -45,7 +45,7 @@ const DICT = {
     done_confirm: 'Reserva confirmada', done_decline: 'Solicitud rechazada', done_cancel: 'Reserva cancelada',
     conflict: 'Otra reserva acaba de ocupar esas fechas.', state: 'Esta solicitud ya fue tratada.',
     notif_banner: 'Active las notificaciones para enterarse de cada nueva solicitud.', notif_enable: 'Activar notificaciones',
-    notif_on: 'Notificaciones activadas en este dispositivo.', notif_denied: 'Notificaciones bloqueadas para este sitio. Para activarlas: toque el icono a la izquierda de la dirección › Permisos › Notificaciones › Permitir (o menú ⋮ › Configuración › Configuración de sitios › Notificaciones). Después recargue la página.',
+    notif_on: 'Notificaciones activadas en este dispositivo.', notif_denied: 'Notificaciones bloqueadas en este teléfono. La guía paso a paso (4 pasos, 2 minutos) explica cómo desbloquearlas.', notif_fix: 'Desbloquear las notificaciones',
     notif_unsupported: 'Este navegador no admite notificaciones.', notif_test: 'Enviar una notificación de prueba', notif_test_sent: 'Notificación enviada.',
     notif_ios: 'En iPhone, las notificaciones solo funcionan desde la app instalada: Compartir → «Añadir a pantalla de inicio», luego abra la app desde el icono.',
     install: 'Instalar la app', installed: 'App instalada',
@@ -97,7 +97,7 @@ const DICT = {
     done_confirm: 'Réservation confirmée', done_decline: 'Demande refusée', done_cancel: 'Réservation annulée',
     conflict: 'Une autre réservation vient de prendre ces dates.', state: 'Cette demande a déjà été traitée.',
     notif_banner: 'Activez les notifications pour être prévenu de chaque nouvelle demande.', notif_enable: 'Activer les notifications',
-    notif_on: 'Notifications activées sur cet appareil.', notif_denied: "Notifications bloquées pour ce site. Pour les activer : touchez l'icône à gauche de l'adresse › Autorisations › Notifications › Autoriser (ou menu ⋮ › Paramètres › Paramètres des sites › Notifications). Puis rechargez la page.",
+    notif_on: 'Notifications activées sur cet appareil.', notif_denied: 'Notifications bloquées sur ce téléphone. Le guide pas à pas (4 étapes, 2 minutes) explique comment les débloquer.', notif_fix: 'Débloquer les notifications',
     notif_unsupported: 'Ce navigateur ne gère pas les notifications.', notif_test: 'Envoyer une notification de test', notif_test_sent: 'Notification envoyée.',
     notif_ios: "Sur iPhone, les notifications ne marchent que depuis l'app installée : Partager → « Sur l'écran d'accueil », puis ouvrez l'app depuis l'icône.",
     install: "Installer l'app", installed: 'App installée',
@@ -149,7 +149,7 @@ const DICT = {
     done_confirm: 'Booking confirmed', done_decline: 'Request declined', done_cancel: 'Booking cancelled',
     conflict: 'Another booking just took these dates.', state: 'This request was already handled.',
     notif_banner: 'Turn on notifications to hear about every new request.', notif_enable: 'Turn on notifications',
-    notif_on: 'Notifications are on for this device.', notif_denied: 'Notifications are blocked for this site. To turn them on: tap the icon left of the address › Permissions › Notifications › Allow (or menu ⋮ › Settings › Site settings › Notifications). Then reload the page.',
+    notif_on: 'Notifications are on for this device.', notif_denied: 'Notifications are blocked on this phone. The step-by-step guide (4 steps, 2 minutes) shows how to unblock them.', notif_fix: 'Unblock notifications',
     notif_unsupported: 'This browser does not support notifications.', notif_test: 'Send a test notification', notif_test_sent: 'Notification sent.',
     notif_ios: 'On iPhone, notifications only work from the installed app: Share → “Add to Home Screen”, then open the app from its icon.',
     install: 'Install the app', installed: 'App installed',
@@ -333,7 +333,8 @@ const DICT = {
     notif_banner: "Bật thông báo để biết ngay mỗi yêu cầu mới.",
     notif_enable: "Bật thông báo",
     notif_on: "Đã bật thông báo trên thiết bị này.",
-    notif_denied: "Thông báo đang bị chặn cho trang này. Để bật: chạm biểu tượng bên trái địa chỉ › Quyền › Thông báo › Cho phép (hoặc menu ⋮ › Cài đặt › Cài đặt trang web › Thông báo). Sau đó tải lại trang.",
+    notif_denied: "Thông báo đang bị chặn trên điện thoại này. Hướng dẫn từng bước (4 bước, 2 phút) chỉ cách mở lại.",
+    notif_fix: "Mở chặn thông báo",
     notif_unsupported: "Trình duyệt này không hỗ trợ thông báo.",
     notif_test: "Gửi thông báo thử",
     notif_test_sent: "Đã gửi thông báo.",
@@ -601,7 +602,7 @@ function bindLang(root) {
 function notifBanner() {
   if (pushState() === 'on' || pushState() === 'unsupported-hidden') return '';
   if (isIOS && !isStandalone()) return `<div class="banner">${ICON.share}<p>${esc(t('notif_ios'))}</p></div>`;
-  if (pushState() === 'denied') return `<div class="banner warn"><p>${esc(t('notif_denied'))}</p></div>`;
+  if (pushState() === 'denied') return `<div class="banner warn"><p>${esc(t('notif_denied'))}</p><a class="btn small primary" href="/admin/manual/${lang}#notificaciones">${esc(t('notif_fix'))}</a></div>`;
   if (pushState() === 'unsupported') return '';
   return `<div class="banner">${ICON.bell}<p>${esc(t('notif_banner'))}</p><button class="btn small primary" data-enable-push>${esc(t('notif_enable'))}</button></div>`;
 }
@@ -1506,7 +1507,7 @@ function viewSettings(view) {
       <h3>${ICON.bell} ${esc(t('tab_settings'))} · Push</h3>
       ${ps === 'on' ? `<p>${esc(t('notif_on'))}</p><button class="btn ghost" data-test>${esc(t('notif_test'))}</button>`
         : isIOS && !isStandalone() ? `<p>${esc(t('notif_ios'))}</p>`
-        : ps === 'denied' ? `<p>${esc(t('notif_denied'))}</p>`
+        : ps === 'denied' ? `<p>${esc(t('notif_denied'))}</p><a class="btn primary" href="/admin/manual/${lang}#notificaciones">${esc(t('notif_fix'))}</a>`
         : ps === 'unsupported' ? `<p>${esc(t('notif_unsupported'))}</p>`
         : `<button class="btn primary" data-enable-push>${esc(t('notif_enable'))}</button>`}
       ${deferredInstall && !isStandalone() ? `<button class="btn ghost" data-install>${esc(t('install'))}</button>` : ''}

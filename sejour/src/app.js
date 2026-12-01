@@ -34,6 +34,10 @@ const D = {
     chat_ph: 'Escriba su mensaje…', chat_send: 'Enviar', chat_empty: 'Escríbanos: le respondemos en persona.', reception: 'Recepción', you: 'Usted',
     hours: 'Recepción', notif: 'Notificaciones', notif_enable: 'Recibir los avisos de recepción', notif_on: 'Avisos activados en este teléfono.',
     notif_ios: 'En iPhone: Compartir → «Añadir a pantalla de inicio», y abra «Mi estancia» desde el icono para recibir los avisos.',
+    notif_denied: 'Las notificaciones están bloqueadas en este teléfono.',
+    notif_denied_android: 'Android: abra esta página en su navegador → menú ⋮ (o el icono a la izquierda de la dirección) → Permisos → Notificaciones → activar «Mostrar notificaciones». Luego vuelva aquí y pulse el botón.',
+    notif_denied_ios: 'iPhone: Ajustes → Notificaciones → Mi estancia → Permitir notificaciones.',
+    notif_retry: 'Ya está, volver a intentar',
     install_hint: 'Añada «Mi estancia» a su pantalla de inicio para tenerla siempre a mano.',
     language: 'Idioma', spa_title: 'Reservar en el spa', treatment: 'Tratamiento', day: 'Día', today: 'Hoy', tomorrow: 'Mañana', time: 'Horario',
     no_slots: 'No queda horario libre ese día.', book: 'Reservar', booked: 'Tratamiento reservado. Le esperamos 15 min antes.',
@@ -68,6 +72,10 @@ const D = {
     chat_ph: 'Votre message…', chat_send: 'Envoyer', chat_empty: 'Écrivez-nous : une personne vous répond.', reception: 'Réception', you: 'Vous',
     hours: 'Réception', notif: 'Notifications', notif_enable: 'Recevoir les messages de la réception', notif_on: 'Notifications activées sur ce téléphone.',
     notif_ios: 'Sur iPhone : Partager → « Sur l’écran d’accueil », puis ouvrez « Mi estancia » depuis l’icône pour recevoir les notifications.',
+    notif_denied: 'Les notifications sont bloquées sur ce téléphone.',
+    notif_denied_android: 'Android : ouvrez cette page dans votre navigateur → menu ⋮ (ou l’icône à gauche de l’adresse) → Autorisations → Notifications → activez « Afficher les notifications ». Revenez ensuite ici et touchez le bouton.',
+    notif_denied_ios: 'iPhone : Réglages → Notifications → Mi estancia → Autoriser les notifications.',
+    notif_retry: 'C’est fait, réessayer',
     install_hint: 'Ajoutez « Mi estancia » à votre écran d’accueil pour l’avoir toujours sous la main.',
     language: 'Langue', spa_title: 'Réserver au spa', treatment: 'Soin', day: 'Jour', today: 'Aujourd’hui', tomorrow: 'Demain', time: 'Horaire',
     no_slots: 'Plus d’horaire libre ce jour-là.', book: 'Réserver', booked: 'Soin réservé. Nous vous attendons 15 min avant.',
@@ -102,6 +110,10 @@ const D = {
     chat_ph: 'Your message…', chat_send: 'Send', chat_empty: 'Write to us: a real person will reply.', reception: 'Reception', you: 'You',
     hours: 'Reception', notif: 'Notifications', notif_enable: 'Get messages from reception', notif_on: 'Notifications are on for this phone.',
     notif_ios: 'On iPhone: Share → “Add to Home Screen”, then open “Mi estancia” from the icon to get notifications.',
+    notif_denied: 'Notifications are blocked on this phone.',
+    notif_denied_android: 'Android: open this page in your browser → ⋮ menu (or the icon left of the address) → Permissions → Notifications → turn on “Show notifications”. Then come back here and tap the button.',
+    notif_denied_ios: 'iPhone: Settings → Notifications → Mi estancia → Allow Notifications.',
+    notif_retry: 'Done, try again',
     install_hint: 'Add “Mi estancia” to your home screen to keep it at hand.',
     language: 'Language', spa_title: 'Book at the spa', treatment: 'Treatment', day: 'Day', today: 'Today', tomorrow: 'Tomorrow', time: 'Time',
     no_slots: 'No free time left that day.', book: 'Book', booked: 'Treatment booked. Please arrive 15 min early.',
@@ -220,6 +232,10 @@ const D = {
     notif_enable: "Nhận tin từ lễ tân",
     notif_on: "Đã bật thông báo trên điện thoại này.",
     notif_ios: "Trên iPhone: Chia sẻ → «Thêm vào Màn hình chính», rồi mở «Mi estancia» từ biểu tượng để nhận thông báo.",
+    notif_denied: "Thông báo đang bị chặn trên điện thoại này.",
+    notif_denied_android: "Android: mở trang này trong trình duyệt → menu ⋮ (hoặc biểu tượng bên trái địa chỉ) → Quyền → Thông báo → bật «Hiển thị thông báo». Sau đó quay lại đây và nhấn nút.",
+    notif_denied_ios: "iPhone: Cài đặt → Thông báo → Mi estancia → Cho phép thông báo.",
+    notif_retry: "Xong, thử lại",
     install_hint: "Thêm «Mi estancia» vào màn hình chính để luôn tiện sử dụng.",
     language: "Ngôn ngữ",
     spa_title: "Đặt lịch spa",
@@ -734,10 +750,15 @@ async function paintPush(box) {
   const reg = swReg || await navigator.serviceWorker.ready;
   const sub = await reg.pushManager.getSubscription();
   if (sub && Notification.permission === 'granted') { box.innerHTML = `<p class="small">${I.check} ${esc(t('notif_on'))}</p>`; return; }
-  box.innerHTML = `<button class="btn primary">${I.bell}<span>${esc(t('notif_enable'))}</span></button>`;
+  const denied = Notification.permission === 'denied';
+  box.innerHTML = denied
+    ? `<p class="small"><strong>${esc(t('notif_denied'))}</strong></p>
+       <p class="muted small">${esc(t(isIOS ? 'notif_denied_ios' : 'notif_denied_android'))}</p>
+       <button class="btn">${I.bell}<span>${esc(t('notif_retry'))}</span></button>`
+    : `<button class="btn primary">${I.bell}<span>${esc(t('notif_enable'))}</span></button>`;
   box.querySelector('button').addEventListener('click', async () => {
     try {
-      if (await Notification.requestPermission() !== 'granted') return;
+      if (await Notification.requestPermission() !== 'granted') return paintPush(box);
       const { vapid_public_key: key } = await api('vapid');
       const raw = atob((key + '='.repeat((4 - key.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/'));
       const s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(raw, c => c.charCodeAt(0)) });
