@@ -34,8 +34,8 @@ const T = {
     sentHead: 'Demande envoyée', waitHead: "Inscrit sur liste d'attente", ref: 'Référence', total: 'Total',
     size: 'Surface', capacity: 'Capacité', persons: 'personnes', view: 'Vue', bed: 'Lit', floor: 'Étage',
     availability: 'Disponibilité', availableShort: 'Disponible', fullShort: 'Complet', perNight: '€ / nuit', close: 'Fermer',
-    demo: "Démo NeuraWeb : votre demande arrive en direct dans l'espace admin de l'hôtel. N'entrez pas de données réelles ; tout est effacé sous 1 heure.",
-    offline: 'La démo est momentanément indisponible. Réessayez dans quelques minutes.',
+    demo: "Votre demande arrive directement à la réception. Vos informations servent uniquement à la traiter et sont effacées automatiquement sous 1 heure.",
+    offline: 'La réservation en ligne est momentanément indisponible. Réessayez dans quelques minutes.',
     errors: {
       rate_limited: 'Trop de demandes depuis votre connexion. Réessayez dans une heure.',
       booking_arrival: "Date d'arrivée invalide.", booking_nights: 'Séjour de 1 à 30 nuits.', booking_guests: 'Nombre de voyageurs trop élevé.',
@@ -66,8 +66,8 @@ const T = {
     sentHead: 'Solicitud enviada', waitHead: 'En lista de espera', ref: 'Referencia', total: 'Total',
     size: 'Superficie', capacity: 'Capacidad', persons: 'personas', view: 'Vista', bed: 'Cama', floor: 'Planta',
     availability: 'Disponibilidad', availableShort: 'Disponible', fullShort: 'Completo', perNight: '€ / noche', close: 'Cerrar',
-    demo: 'Demo NeuraWeb: su solicitud llega en directo al panel de administración del hotel. No introduzca datos reales; todo se borra en menos de 1 hora.',
-    offline: 'La demo no está disponible en este momento. Inténtelo de nuevo en unos minutos.',
+    demo: 'Su solicitud llega directamente a recepción. Sus datos solo se usan para tramitarla y se borran automáticamente en menos de 1 hora.',
+    offline: 'La reserva en línea no está disponible en este momento. Inténtelo de nuevo en unos minutos.',
     errors: {
       rate_limited: 'Demasiadas solicitudes desde su conexión. Inténtelo dentro de una hora.',
       booking_arrival: 'Fecha de llegada no válida.', booking_nights: 'Estancia de 1 a 30 noches.', booking_guests: 'Demasiados huéspedes para esta habitación.',
@@ -98,8 +98,8 @@ const T = {
     sentHead: 'Request sent', waitHead: 'Added to the waiting list', ref: 'Reference', total: 'Total',
     size: 'Size', capacity: 'Capacity', persons: 'guests', view: 'View', bed: 'Bed', floor: 'Floor',
     availability: 'Availability', availableShort: 'Available', fullShort: 'Fully booked', perNight: '€ / night', close: 'Close',
-    demo: "NeuraWeb demo: your request reaches the hotel's admin area live. Don't enter real data; everything is erased within 1 hour.",
-    offline: 'The demo is temporarily unavailable. Please try again in a few minutes.',
+    demo: "Your request goes straight to reception. Your details are used only to handle it and are deleted automatically within 1 hour.",
+    offline: 'Online booking is temporarily unavailable. Please try again in a few minutes.',
     errors: {
       rate_limited: 'Too many requests from your connection. Please try again in an hour.',
       booking_arrival: 'Invalid arrival date.', booking_nights: 'Stays of 1 to 30 nights.', booking_guests: 'Too many guests for this room.',

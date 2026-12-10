@@ -41,7 +41,7 @@ const D = {
     install_hint: 'Añada «Mi estancia» a su pantalla de inicio para tenerla siempre a mano.',
     language: 'Idioma', spa_title: 'Reservar en el spa', treatment: 'Tratamiento', day: 'Día', today: 'Hoy', tomorrow: 'Mañana', time: 'Horario',
     no_slots: 'No queda horario libre ese día.', book: 'Reservar', booked: 'Tratamiento reservado. Le esperamos 15 min antes.',
-    demo: 'Demo NeuraWeb · los datos se borran en 1 h', error: 'No se pudo enviar. Inténtelo de nuevo.', offline: 'Sin conexión.',
+    demo: 'Sus datos se borran automáticamente en 1 h', error: 'No se pudo enviar. Inténtelo de nuevo.', offline: 'Sin conexión.',
     rate_limited: 'Demasiadas solicitudes. Inténtelo en unos minutos.', summary: 'Extras de su estancia', contact: 'Contacto',
   },
   fr: {
@@ -79,7 +79,7 @@ const D = {
     install_hint: 'Ajoutez « Mi estancia » à votre écran d’accueil pour l’avoir toujours sous la main.',
     language: 'Langue', spa_title: 'Réserver au spa', treatment: 'Soin', day: 'Jour', today: 'Aujourd’hui', tomorrow: 'Demain', time: 'Horaire',
     no_slots: 'Plus d’horaire libre ce jour-là.', book: 'Réserver', booked: 'Soin réservé. Nous vous attendons 15 min avant.',
-    demo: 'Démo NeuraWeb · données effacées sous 1 h', error: 'Envoi impossible. Réessayez.', offline: 'Hors connexion.',
+    demo: 'Données effacées automatiquement sous 1 h', error: 'Envoi impossible. Réessayez.', offline: 'Hors connexion.',
     rate_limited: 'Trop de demandes. Réessayez dans quelques minutes.', summary: 'Extras de votre séjour', contact: 'Contact',
   },
   en: {
@@ -117,7 +117,7 @@ const D = {
     install_hint: 'Add “Mi estancia” to your home screen to keep it at hand.',
     language: 'Language', spa_title: 'Book at the spa', treatment: 'Treatment', day: 'Day', today: 'Today', tomorrow: 'Tomorrow', time: 'Time',
     no_slots: 'No free time left that day.', book: 'Book', booked: 'Treatment booked. Please arrive 15 min early.',
-    demo: 'NeuraWeb demo · data erased within 1 h', error: 'Could not send. Please try again.', offline: 'Offline.',
+    demo: 'Data deleted automatically within 1 h', error: 'Could not send. Please try again.', offline: 'Offline.',
     rate_limited: 'Too many requests. Please try again in a few minutes.', summary: 'Extras during your stay', contact: 'Contact',
   },
   vi: {
@@ -247,7 +247,7 @@ const D = {
     no_slots: "Không còn giờ trống trong ngày này.",
     book: "Đặt lịch",
     booked: "Đã đặt liệu trình. Xin mời đến trước 15 phút.",
-    demo: "Demo NeuraWeb · dữ liệu bị xóa sau 1 giờ",
+    demo: "Dữ liệu tự động xóa sau 1 giờ",
     error: "Không gửi được. Vui lòng thử lại.",
     offline: "Mất kết nối.",
     rate_limited: "Quá nhiều yêu cầu. Vui lòng thử lại sau vài phút.",

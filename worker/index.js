@@ -181,7 +181,7 @@ button{min-height:50px;border:0;border-radius:999px;background:#1A1A18;color:#FA
 <form id="f" autocomplete="off"><label for="c" id="lc">Código</label>
 <input id="c" maxlength="9" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX" required>
 <p class="err" id="e" hidden></p><button id="b" type="submit">Entrar</button></form>
-<p class="hint" id="h">Demo NeuraWeb · neuraweb.fr</p>
+<p class="hint" id="h">NeuraWeb · neuraweb.fr</p>
 </main><script nonce="${nonce}">
 const T={es:["Acceso privado","Reservado al equipo del hotel. Introduzca su código de acceso.","Código","Entrar","Código no válido o caducado.","Demasiados intentos. Espere unos minutos.","Comprobando…"],
 fr:["Accès privé","Réservé à l'équipe de l'hôtel. Saisissez votre code d'accès.","Code","Entrer","Code invalide ou expiré.","Trop de tentatives. Patientez quelques minutes.","Vérification…"],
