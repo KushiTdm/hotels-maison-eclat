@@ -136,7 +136,7 @@
       "image": "/images/hero-restaurant.webp",
       "title": "Restaurant Le Cap",
       "description": "Deux étoiles Michelin. La Méditerranée réinventée par notre chef Julien Archambaud.",
-      "duration": "Déj & Dîner",
+      "duration": "Déj et Dîner",
       "icon": "◆"
     },
     {
@@ -186,7 +186,7 @@
       "room": "Grande Chambre Méditerranée"
     },
     {
-      "author": "Michael & Anna K.",
+      "author": "Michael et Anna K.",
       "country": "Germany",
       "rating": 5,
       "text": "Dinner at Le Cap was the highlight of our trip, and the terrace at sunset is simply unforgettable.",
@@ -205,7 +205,7 @@
       {
         "id": "escale-fleur-oranger",
         "category": "Massages",
-        "name": "Escale Fleur d'Oranger & Néroli",
+        "name": "Escale Fleur d'Oranger et Néroli",
         "duration": 60,
         "price": 280,
         "description": "Un massage enveloppant aux huiles tièdes de fleur d'oranger pour dissoudre le stress et favoriser un sommeil profond.",
@@ -241,7 +241,7 @@
       {
         "id": "gommage-sel",
         "category": "Soins du corps",
-        "name": "Gommage Ciselé au Sel Marin & Agrumes",
+        "name": "Gommage Ciselé au Sel Marin et Agrumes",
         "duration": 45,
         "price": 210,
         "description": "Une exfoliation fine aux cristaux de sel marin et zestes de citron de Menton pour affiner le grain de peau.",
